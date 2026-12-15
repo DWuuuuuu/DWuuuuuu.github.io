@@ -69,7 +69,7 @@ p strong{color:#183d34}
   </div>
   <section class="rule">
     <p class="kicker">Econometrics &nbsp; / &nbsp; Mina Analytics</p>
-    <div class="row"><h2>Estimating the green premium</h2><nav><a href="https://dwuuuuuu.github.io/mina.html">Case study</a><a href="https://dwuuuuuu.github.io/publications.html#green-alpha">Working paper</a></nav></div>
+    <div class="row"><h2>Estimating the green premium</h2><nav><a href="https://dwuuuuuu.github.io/mina.html">Case study</a><a href="https://dwuuuuuu.github.io/#green-alpha">ZIP maps</a><a href="https://dwuuuuuu.github.io/publications.html#green-alpha">Paper</a></nav></div>
     <p>New offices often rent for more and are more likely to hold a green certification. To account for differences between properties, I extracted amenities with GPT-4o and used topic modeling to quantify features described in broker listings.</p>
     <p>Charles Calomiris and I fit hedonic models to <strong>36,000+ building-year observations</strong>. We used repeated cross-validation to select interactions between certification, building and location attributes. After bounding estimates at 0–12%, the average LEED premium was 8.3% in California and 3.9% in Florida. These estimates describe associations in observational data.</p>
   </section>
@@ -89,21 +89,22 @@ p strong{color:#183d34}
   <section>
     <p class="kicker">Machine learning &nbsp; / &nbsp; Retrieval and post-training</p>
     <div class="row"><h2>Clinical language models</h2><nav><a href="https://dwuuuuuu.github.io/publications.html#ai">Papers and code</a></nav></div>
-    <p><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">CoT-RAG</a> &nbsp; I built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. We compared five approaches to ranking genes. Extracting clues before searching helped on noisy notes. Retrieving first worked better on structured cases.</p>
-    <p><a href="https://github.com/WGLab/MINT-LLM">MINT-LLM</a> &nbsp; We used GestaltMML to rank diagnoses from images and text, then trained Llama 3.2-3B-Instruct on pairs of those rankings with odds ratio preference optimization. The student needed only text at inference time.</p>
-    <p><a href="https://github.com/WGLab/PhenoGPT">PhenoGPT</a> &nbsp; We compared token labeling and generative extraction to identify clinical findings. The public pipeline uses Llama 2 and BioSent2Vec to map different descriptions of the same finding to a standard ontology.</p>
+    <p><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">CoT-RAG</a> &nbsp; I compared five gene-ranking pipelines using PubMedBERT, FAISS and ColBERTv2. Reasoning first worked better on 702 clinical notes. Retrieval first had a slight edge on 845 structured cases.</p>
+    <p><a href="https://github.com/WGLab/MINT-LLM">MINT-LLM</a> &nbsp; We trained a text-only Llama 3.2-3B model on GestaltMML’s rankings with odds ratio preference optimization. Top-10 accuracy reached 52.99%, versus 37.53% with supervised fine-tuning.</p>
+    <p><a href="https://github.com/WGLab/PhenoGPT">PhenoGPT</a> &nbsp; We compared generative extraction with token labeling for identifying clinical findings. On BiolarkGSC+, PhenoGPT with GPT-J reached 0.832 F1 versus 0.779 for PhenoBCBERT.</p>
+    <p>Related studies include genetic test recommendations with <a href="https://doi.org/10.1038/s41746-026-02733-z">RareDAI</a>, <a href="https://doi.org/10.1016/j.patter.2024.101030">reversing learned facts</a> and <a href="https://doi.org/10.1016/j.patter.2023.100860">integer classification</a>.</p>
   </section>
   <section class="rule">
     <p class="kicker">Probability &nbsp; / &nbsp; Mathematical foundations</p>
-    <div class="row"><h2>Random structures under constraints</h2><nav><a href="https://arxiv.org/abs/2612.21438">Dissertation</a><a href="https://arxiv.org/abs/2302.13992">SLE paper</a></nav></div>
-    <p>My doctoral work describes how a random curve cuts a random surface into pieces and how to recover the surface by matching boundary lengths. In a separate line of work, I derived <a href="https://doi.org/10.47443/cm.2023.037">asymptotic counts for binary tables</a> and quantified when an independence approximation overcounts tables with fixed margins.</p>
+    <div class="row"><h2>Random conformal geometry</h2><nav><a href="https://arxiv.org/abs/2612.21438">Dissertation</a><a href="https://arxiv.org/abs/2302.13992">SLE paper</a></nav></div>
+    <p>In my dissertation I identified the quantum surfaces on either side of a Schramm–Loewner evolution bubble. Matching their quantum boundary lengths recovers the interface. My <a href="https://dwuuuuuu.github.io/#random-geometry">interactive 3D map</a> illustrates a related construction called mating of trees.</p>
   </section>
   <section class="rule">
     <p class="kicker">Research engineering &nbsp; / &nbsp; Products</p>
     <h2>Tools I build</h2>
     <p><a href="https://github.com/DWuuuuuu/investment-research-engine">Investment research engine</a> &nbsp; My Python terminal combines equity screens, macro data and prediction markets. A separate <a href="https://github.com/DWuuuuuu/quant-research-harness">backtesting framework</a> restricts access to information available at each simulated date and makes trading costs explicit.</p>
     <p><a href="https://dwuuuuuu.github.io/epigram.html">Epigram</a> &nbsp; I built a quantitative interview platform with Next.js and PostgreSQL. I write and verify multiple solutions to each problem for instruction and reasoning evaluation.</p>
-    <p><a href="https://fieldangle.app/">Fieldangle</a> &nbsp; My video editor uses changes in images and sound to suggest clips. Creators can review captions against the source and record results for each edit.</p>
+    <p><a href="https://fieldangle.app/">Fieldangle</a> &nbsp; My <a href="https://dwuuuuuu.github.io/#fieldangle">creative studio</a> lets creators compare openings from the same brief. For video, the editor suggests clips using changes in frames and audio levels.</p>
   </section>
   <footer><a href="mailto:jeremywu12345@gmail.com">jeremywu12345@gmail.com</a><span>Methods and software &nbsp; / &nbsp; 2 of 2</span></footer>
 </main>

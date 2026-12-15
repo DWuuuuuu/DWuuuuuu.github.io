@@ -7,7 +7,55 @@ function initSimulation() {
   const note = document.querySelector('#bridge-note');
   const steps = 192;
   let seed = 387;
-  let bridge = true;
+  let mode = 1, count = 16;
+  const levels = document.querySelector('.walk-levels');
+  const method = document.querySelector('.walk-method');
+  const choices = [...levels.querySelectorAll('[data-n]')];
+  const runSteps = levels.querySelector('.run-steps');
+  let interval;
+  function stopSteps() {
+    clearInterval(interval);
+    interval = null;
+    runSteps.textContent = 'Play';
+    runSteps.setAttribute('aria-pressed','false');
+  }
+  runSteps.addEventListener('click', () => {
+    if (interval) return stopSteps();
+    let i=0;
+    count=+choices[i].dataset.n;
+    draw();
+    runSteps.textContent='Pause';
+    runSteps.setAttribute('aria-pressed','true');
+    interval=setInterval(() => {
+      count=+choices[++i].dataset.n;
+      draw();
+      if (i===choices.length-1) stopSteps();
+    }, 1350);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSteps(); });
+  let ladders, walkSpan;
+  // The first exits from each coarser lattice are again fair, independent
+  // signs. Continue tossing after step 4096 if a coarser clock needs it.
+  function nestedWalks() {
+    const sizes = choices.map(b => +b.dataset.n);
+    ladders = Object.fromEntries(sizes.map(n => [n, []]));
+    walkSpan = 1;
+    for (let i=0; i<24; i++) {
+      const paths = sizes.map(n => ({n, step:Math.sqrt(4096/n), y:0, points:[0]}));
+      let y=0, active=paths.length;
+      while (active) {
+        y += random()<.5 ? -1 : 1;
+        for (const p of paths) {
+          if (p.points.length > p.n || Math.abs(y-p.y)<p.step) continue;
+          p.points.push(y/64);
+          walkSpan = Math.max(walkSpan, Math.abs(y/64));
+          p.y=y;
+          if (p.points.length===p.n+1) active--;
+        }
+      }
+      for (const p of paths) ladders[p.n].push(p.points);
+    }
+  }
   let sample, bridges, span;
   function random() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
@@ -34,9 +82,15 @@ function initSimulation() {
   }
   function draw() {
     group.replaceChildren();
-    const curves = bridge ? bridges : sample;
+    const walk = mode===2;
+    if (walk && !ladders) nestedWalks();
+    const curves = walk ? ladders[count] : mode===1 ? bridges : sample;
+    const steps = curves[0].length-1;
+    levels.hidden=method.hidden=!walk;
+    if (!walk) method.open=false;
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===count)));
     const x = i => +(12 + 496 * i / steps).toFixed(2);
-    const y = v => +(150 - v * 135 / span).toFixed(2);
+    const y = v => +(150 - v * 135 / (walk ? walkSpan : span)).toFixed(2);
     for (let i = 0; i <= 8; i++) {
       add('path', { d: 'M' + x(steps*i/8) + ' 9v282', class: 'guide' });
     }
@@ -50,21 +104,30 @@ function initSimulation() {
       if (highlight && !motionPreference.matches) {
         const length = line.getTotalLength();
         line.animate([{strokeDasharray: length, strokeDashoffset: length},
-                      {strokeDasharray: length, strokeDashoffset: 0}], {duration: 1850, easing:'ease-out'});
+                      {strokeDasharray: length, strokeDashoffset: 0}], {duration: walk ? 500 : 1850, easing:'ease-out'});
       }
     });
     for (const i of [0, steps]) {
       add('circle', { cx: x(i), cy: y(curves[curves.length - 1][i]), r: 4.2, class: 'endpoint' });
     }
-    controls.forEach(b => b.setAttribute('aria-pressed', String(Boolean(+b.dataset.bridge) === bridge)));
-    note.textContent = bridge ? '24 simulated paths, conditioned to return to zero.' : 'The same 24 paths, with no constraint on where they end.';
+    controls.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.bridge === mode)));
+    note.textContent = walk ? '24 simple walks, each with '+count.toLocaleString('en-US')+' steps of ±1/'+Math.sqrt(count)+'. As the steps get finer, their distribution approaches Brownian motion.' :
+      mode===1 ? '24 simulated paths, conditioned to return to zero.' : '24 Brownian paths with no constraint on where they end.';
+    document.querySelector('#sim-title').textContent=walk?'Rescaled simple random walks':mode===1?'Brownian bridges':'Brownian motion';
+    document.querySelector('#sim-desc').textContent=note.textContent;
   }
   controls.forEach(b => b.addEventListener('click', () => {
-    bridge = b.dataset.bridge === '1';
+    stopSteps();
+    mode = +b.dataset.bridge;
     draw();
   }));
-  document.querySelector('.resample').addEventListener('click', () => { simulate(); draw(); });
-  motionPreference.addEventListener('change', draw);
+  choices.forEach(b=>b.addEventListener('click',()=>{ stopSteps(); count=+b.dataset.n; draw(); }));
+  document.querySelector('.resample').addEventListener('click', () => {
+    stopSteps();
+    if (mode===2) nestedWalks(); else simulate();
+    draw();
+  });
+  motionPreference.addEventListener('change', () => { stopSteps(); draw(); });
   simulate();
   draw();
 }
@@ -75,7 +138,7 @@ const projects = document.querySelectorAll('[data-area]');
 function selectArea(area) {
   for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.filter === area));
   for (const project of projects) project.hidden = area !== 'all' && project.dataset.area !== area;
-  for (const group of document.querySelectorAll('.studies, .project-list')) {
+  for (const group of document.querySelectorAll('.studies, .ai-row, .project-list')) {
     group.hidden = !group.querySelector('article:not([hidden])');
   }
 }
@@ -86,6 +149,14 @@ for (const b of filters.children) b.addEventListener('click', () => selectArea(b
 function followProject() {
   const old = { 'ai-llm':'gestaltmml', 'quant-finance':'green-alpha', 'archived-quant-harness':'backtesting' };
   const id = location.hash.slice(1);
+  if (id==='walk-limit') {
+    document.querySelector('[data-bridge="2"]').click();
+    return;
+  }
+  if (id==='random-tables') {
+    location.replace('publications.html#table-enumeration');
+    return;
+  }
   const target = document.getElementById(old[id] || id);
   if (!target || !target.matches('[data-area]')) return;
   if (target.hidden) selectArea('all');
