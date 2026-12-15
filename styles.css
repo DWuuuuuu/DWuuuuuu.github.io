@@ -306,3 +306,52 @@ legend { font-size:.91rem; font-weight:650; margin-bottom:.75rem }
   .page-resume .compact .title { font-weight:400 }
   .page-resume .compact li + li { margin-top:.1rem; padding-top:.1rem; border:0 }
 }
+
+/* Résumé project summaries */
+.experience-index { position:sticky; top:1.4rem }
+.experience-index nav { margin-top:1.4rem; display:grid; gap:.7rem; font-size:.98rem; line-height:1.35 }
+.experience-index a { width:fit-content; text-decoration-color:color-mix(in srgb,currentColor 30%,transparent) }
+.role-summary { margin-top:.25rem }
+.roles .role-work { padding:0; list-style:none; margin-top:1.35rem }
+.role-work .brief-head { display:flex; gap:.35rem 1.1rem; justify-content:space-between; flex-wrap:wrap; align-items:baseline; margin-bottom:.32rem }
+.role-work h4 { font:650 1.1rem/1.32 Hanken,sans-serif; letter-spacing:-.015em }
+.brief-head a { text-decoration-color:color-mix(in srgb,currentColor 35%,transparent) }
+.brief-head a:hover,.experience-index a:hover { text-decoration-color:currentColor }
+.brief-sources { display:flex; flex-wrap:wrap; gap:1rem; font-size:.9rem; font-weight:570 }
+.roles .role-work li + li { margin-top:1.15rem; padding-top:1.1rem; border-top:1px solid var(--rule) }
+.role-work strong { font-weight:680; color:var(--ink); font-variant-numeric:tabular-nums }
+@media screen {
+  .page-resume .roles > li + li { margin-top:2.25rem; padding-top:2.25rem }
+  .page-resume .role-head h3 { font-size:1.48rem }
+  .role-work p { font-size:1.04rem }
+}
+@media screen and (max-width:800px) {
+  .experience-index { position:static }
+  .experience-index nav { display:flex; flex-wrap:wrap; gap:.62rem 1.15rem; margin-top:1rem; font-size:.92rem }
+  .page-resume .role-head { gap:.15rem 1rem }
+  .page-resume .roles > li + li { margin-top:1.55rem; padding-top:1.55rem }
+  .page-resume .role-head h3 { font-size:1.34rem }
+  .role-work p { font-size:1rem }
+}
+@media print {
+  .experience-index { position:static }
+  .experience-index nav,.brief-sources,.role-work .context,.role-summary .context { display:none }
+  .page-resume .role-summary { margin:0 0 .14rem }
+  .page-resume .roles .role-work { padding-left:1.12rem; list-style:disc; margin-top:.14rem }
+  .page-resume .roles .role-work li + li { padding:0; border:0; margin-top:.1rem }
+  .role-work .brief-head,.role-work h4,.role-work p { display:inline; font-size:inherit; line-height:inherit }
+  .role-work h4::after { content:"."; margin-right:.1rem }
+  .role-work h4 a { text-decoration:none }
+  .page-resume .role-work strong { font-weight:600 }
+}
+@page resume { margin:.48in .46in }
+@media print {
+  .page-resume { page:resume; font-size:9.5pt; line-height:1.24 }
+  .page-resume li,.page-resume p { text-wrap:wrap }
+  .page-resume .compact :is(.org,.title) { font-size:9.25pt }
+  .page-resume .resume section { padding-block:5px }
+  .page-resume .role-head h3 { font-size:11.5pt }
+  .page-resume .roles > li + li { padding-top:5px; margin-top:5px }
+  .page-resume .roles li li + li { margin-top:1px }
+  .page-resume .resume h2 { font-size:13pt; margin-bottom:4px }
+}

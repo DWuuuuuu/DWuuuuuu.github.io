@@ -7,7 +7,7 @@
     <meta name="description" content="Experience, education and research contributions of Jeremy D. Wu, PhD.">
     <link rel="canonical" href="https://dwuuuuuu.github.io/resume.html">
     <link href="favicon.svg" rel="icon">
-    <link href="styles.css?v=20261215" rel="stylesheet">
+    <link href="styles.css?v=20261215-4" rel="stylesheet">
   </head>
   <body class="page-resume">
     <a class="skip" href="#main">Skip to content</a>
@@ -25,27 +25,128 @@
       <div class="pagehead"><h1>Résumé</h1>
         <p>Jeremy D. Wu, PhD</p><div class="links"><a href="mailto:jeremywu12345@gmail.com">jeremywu12345@gmail.com</a><a href="publications.html">Publications →</a><button class="textbtn" onclick="window.print()">Print or save PDF</button></div>
       </div>
-      <div class="resume"><section><h2>Experience</h2><ul class="roles">
-        <li>
-          <div class="role-head"><h3><a href="epigram.html">Epigram</a></h3><span class="when">Nov 2025 – present</span></div>
-          <p class="title">Head of Product</p>
-          <ul><li>Build and operate a quantitative interview platform with Next.js, Supabase and PostgreSQL. Two Ivy League master’s programs are institutional customers.</li><li>Design multiple solutions for each problem, verify the reasoning by hand and curate labels for teaching and <a href="epigram.html">model evaluation</a>. Epigram joined the Beta University incubator in Palo Alto.</li></ul>
-        </li>
-        <li>
-          <div class="role-head"><h3><a href="mina.html">Mina Analytics</a></h3><span class="when">Feb 2024 – Oct 2025</span></div>
-          <p class="title">Head of Quantitative Research</p>
-          <ul><li>Led research on commercial lease revenue across 36,000+ building-year observations and 1,322 ZIP codes. Coauthored a <a href="publications.html#green-alpha">working paper</a> on green certification with Charles W. Calomiris.</li><li>Extracted amenities with GPT-4o and modeled themes in broker descriptions with latent Dirichlet allocation. Fit hedonic regressions with forward selection, cross-validation and property-level interactions.</li><li>Supervised junior researchers on data pipelines and feature construction. Presented findings to institutional investors and the U.S. Securities and Exchange Commission.</li></ul>
-        </li>
-        <li>
-          <div class="role-head"><h3><a href="index.html#gestaltmml">Children’s Hospital of Philadelphia</a></h3><span class="when">Jul 2023 – Jun 2025</span></div>
-          <p class="title">Research Postdoctoral Fellow</p>
-          <ul><li>Built <a href="index.html#gestaltmml">GestaltMML</a> to rank 528 rare disorders. Top-1 accuracy was 50.14% on the frequent-disorder split, versus 43.02% for the image-only ensemble.</li><li>Developed retrieval and reasoning pipelines for clinical notes. Evaluated <a href="index.html#mint-llm">preference optimization</a> for 3B–11B parameter models and contributed to pretraining on approximately five million longitudinal clinical records.</li><li>Studied <a href="publications.html#reversal-curse">reasoning failures</a> in BERT and GPT models. Invited symposium speaker at the 2024 American Society of Human Genetics meeting.</li></ul>
-        </li>
-        <li>
-          <div class="role-head"><h3>University of Pennsylvania</h3><span class="when">Jan 2024 – May 2024</span></div>
-          <p class="title">Lecturer</p>
-          <ul><li>Taught doctoral probability and statistics (STAT 9310 / MATH 6490). Mentored undergraduate researchers, co-advised a master’s thesis in mathematics and served on the defense committee.</li></ul>
-        </li></ul></section><section>
+      <div class="resume">
+        <section aria-labelledby="experience">
+          <div class="experience-index">
+            <h2 id="experience">Experience</h2>
+            <nav aria-label="Jump to employer">
+              <a href="#epigram">Epigram</a>
+              <a href="#mina">Mina Analytics</a>
+              <a href="#chop">CHOP</a>
+              <a href="#penn">University of Pennsylvania</a>
+            </nav>
+          </div>
+          <ul class="roles">
+            <li id="epigram">
+              <div class="role-head"><h3><a href="epigram.html">Epigram</a></h3><span class="when">Nov 2025 – present</span></div>
+              <p class="title">Head of Product</p>
+              <ul><li>Build and operate a quantitative interview platform with Next.js, Supabase and PostgreSQL. Two Ivy League master’s programs are institutional customers.</li><li>Design multiple solutions for each problem, verify the reasoning by hand and curate labels for teaching and <a href="epigram.html">model evaluation</a>. Epigram joined the Beta University incubator in Palo Alto.</li></ul>
+            </li>
+            <li id="mina">
+              <div class="role-head"><h3><a href="mina.html">Mina Analytics</a></h3><span class="when">Feb 2024 – Oct 2025</span></div>
+              <p class="title">Head of Quantitative Research</p>
+              <p class="role-summary">Co-developed the Real Estate Model with Charles W. Calomiris. <span class="context">Supervised junior researchers on data pipelines and feature engineering.</span> Presented findings to institutional investors and the U.S. Securities and Exchange Commission.</p>
+              <ul class="role-work">
+              <li>
+                <div class="brief-head">
+                  <h4><a href="mina.html#model">Office lease valuation</a></h4>
+                  <div class="brief-sources"><a href="assets/mina/rem-part-3-coverage.pdf" aria-label="Office lease valuation methods">Methods</a></div>
+                </div>
+                <p>Modeled rent per square foot with hedonic regressions across <strong>36,000+ building-years</strong> and 1,322 ZIP codes. <span class="context">Used forward selection and cross-validation to screen roughly 5,000 location and building characteristics.</span> Baseline adjusted R² was 0.713 in California and 0.615 in Florida.</p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="mina.html#contribution">Broker listing analysis</a></h4>
+                  <div class="brief-sources"><a href="assets/mina/rem-part-2-dataset.pdf" aria-label="Broker listing analysis data">Data</a></div>
+                </div>
+                <p>Extracted amenities from listings with GPT-4o. <span class="context">Checked features such as gyms and rooftop decks against hand-coded examples.</span> Used latent Dirichlet allocation to score accessibility and finish quality. <span class="context">This gave the rent model information missing from standard property records.</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="mina.html#model">Green alpha</a></h4>
+                  <div class="brief-sources"><a href="publications.html#green-alpha" aria-label="Green alpha working paper">Working paper →</a></div>
+                </div>
+                <p>Modeled LEED and Energy Star premiums with property-level interactions. <span class="context">Kept terms selected in more than half of 100 cross-validation runs. After limiting individual estimates to 0–12%, the mean LEED premium was 8.3% in California and 3.9% in Florida.</span> In one Los Angeles ZIP code, the model projected an annual LEED premium of <strong>about $780,000</strong> for one office and <strong>$0</strong> for another. <span class="context">The estimates let owners compare potential rent gains with certification costs.</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="assets/mina/garage-parking-fl-ca.pdf">Garage parking</a></h4>
+                  <div class="brief-sources"><a href="assets/mina/garage-parking-fl-ca.pdf" aria-label="Garage parking report">Report</a></div>
+                </div>
+                <p>Found higher rent premiums in denser areas by tracking garage availability in listings. <span class="context">After the 2020 decline, premiums began recovering in Florida in 2021 and California in 2022.</span></p>
+              </li>
+              </ul>
+            </li>
+            <li id="chop">
+              <div class="role-head"><h3><a href="publications.html#ai">Children’s Hospital of Philadelphia</a></h3><span class="when">Jul 2023 – Jun 2025</span></div>
+              <p class="title">Research Postdoctoral Fellow</p>
+              <p class="role-summary">First or joint first author on five of <a href="publications.html#ai">seven AI papers</a>. <span class="context">Trained multimodal transformers with approximately 75 million parameters from scratch. Invited symposium speaker at the 2024 American Society of Human Genetics meeting.</span></p>
+              <ul class="role-work">
+              <li>
+                <div class="brief-head">
+                  <h4><a href="index.html#gestaltmml">GestaltMML</a></h4>
+                  <div class="brief-sources"><a href="https://arxiv.org/abs/2312.15320" aria-label="GestaltMML paper">Paper ↗</a><a href="https://github.com/WGLab/GestaltMML" aria-label="GestaltMML code">Code ↗</a></div>
+                </div>
+                <p>Built a vision-language transformer to rank 528 disorders. Top-1 accuracy on the frequent split was <strong>50.14%</strong> versus 43.02% for an image-only ensemble. <span class="context">Combining facial images, clinical notes and demographics also improved top-1 accuracy on the rare split from 19.77% to 24.14%.</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="index.html#mint-llm">MINT-LLM</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1016/j.patter.2026.101544" aria-label="MINT-LLM paper">Paper ↗</a><a href="https://github.com/WGLab/MINT-LLM" aria-label="MINT-LLM code">Code ↗</a></div>
+                </div>
+                <p>Used GestaltMML rankings to train Llama 3.2-3B with odds ratio preference optimization. Text-only top-10 accuracy reached <strong>52.99%</strong> versus 37.53% with supervised fine-tuning. <span class="context">The diagnostic test set included 386 cases. On PanNuke, the same approach improved top-5 tissue classification accuracy for Llama 3.2-11B Vision from 32.21% to 57.58%.</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="index.html#cot-rag">CoT-RAG</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1002/mdb2.70033" aria-label="CoT-RAG paper">Paper ↗</a><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis" aria-label="CoT-RAG code">Code ↗</a></div>
+                </div>
+                <p>Built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. <span class="context">Compared five strategies for combining retrieval and chain-of-thought reasoning with DeepSeek-R1-Distill-Llama-70B.</span> On 702 CHOP notes, reasoning first achieved <strong>18.67%</strong> top-10 gene accuracy versus 14.67% for retrieval first. <span class="context">On 845 notes generated from structured case records, retrieval first had a slight edge (42.13% vs. 41.54%).</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="index.html#phenogpt">PhenoGPT and PhenoBCBERT</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1016/j.patter.2023.100887" aria-label="PhenoGPT and PhenoBCBERT paper">Paper ↗</a><a href="https://github.com/WGLab/PhenoGPT" aria-label="PhenoGPT and PhenoBCBERT code">Code ↗</a></div>
+                </div>
+                <p>Coauthored a study of clinical text extraction. <span class="context">We compared generating phenotype terms with GPT-J against labeling individual words with Bio+ClinicalBERT.</span> On BiolarkGSC+, PhenoGPT scored <strong>0.832 F1</strong> versus 0.779 for PhenoBCBERT.</p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="publications.html#raredai">RareDAI</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1038/s41746-026-02733-z" aria-label="RareDAI paper">Paper ↗</a><a href="https://github.com/WGLab/RareDAI" aria-label="RareDAI code">Code ↗</a></div>
+                </div>
+                <p>Coauthored a study of self-distillation for genetic test recommendations. <span class="context">The model generated a rationale before choosing a test.</span> On 766 cases from Columbia, accuracy reached <strong>61%</strong> versus 56% for the base Llama 3.1-8B model.</p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="publications.html#reversal-curse">The reversal curse</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1016/j.patter.2024.101030" aria-label="The reversal curse paper">Paper ↗</a><a href="https://github.com/WGLab/Reversal_Curse" aria-label="The reversal curse code">Code ↗</a></div>
+                </div>
+                <p>Trained models on synthetic facts in one direction and queried them in reverse. BERT recovered the associations more reliably than GPT-3 and Llama 3. <span class="context">Both encoder and decoder models struggled to combine rules learned on two sets when tested on three.</span></p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4><a href="publications.html#integer-classes">Integer classification</a></h4>
+                  <div class="brief-sources"><a href="https://doi.org/10.1016/j.patter.2023.100860" aria-label="Integer classification paper">Paper ↗</a><a href="https://github.com/WGLab/Integer_divsibility" aria-label="Integer classification code">Code ↗</a></div>
+                </div>
+                <p>Compared neural networks with Fourier regression. For remainders modulo three, adding cosine terms to a sine-only model raised accuracy from 32.06% to <strong>100%</strong>.</p>
+              </li>
+              <li>
+                <div class="brief-head">
+                  <h4>Medical foundation models</h4>
+                </div>
+                <p>Contributed to data pipelines and pretraining on <strong>~5 million</strong> longitudinal clinical records.</p>
+              </li>
+              </ul>
+            </li>
+            <li id="penn">
+              <div class="role-head"><h3>University of Pennsylvania</h3><span class="when">Jan 2024 – May 2024</span></div>
+              <p class="title">Lecturer</p>
+              <ul><li>Taught doctoral probability and statistics (STAT 9310 / MATH 6490). Mentored undergraduate researchers, co-advised a master’s thesis in mathematics and served on the defense committee.</li></ul>
+            </li>
+          </ul>
+        </section>
+        <section>
           <h2>Education</h2>
           <ul class="roles compact">
             <li>
