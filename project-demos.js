@@ -1,5 +1,99 @@
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Use the same Gaussian increments in both views. W(t) - t W(1) is a standard bridge.
+function initSimulation() {
+  const group = document.querySelector('#paths');
+  const controls = document.querySelectorAll('[data-bridge]');
+  const note = document.querySelector('#bridge-note');
+  const steps = 192;
+  let seed = 387;
+  let bridge = true;
+  let sample, bridges, span;
+  function random() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return (seed + 0.5) / 4294967296;
+  }
+  function simulate() {
+    sample = Array.from({ length: 24 }, () => {
+      const w = [0];
+      for (let i = 0; i < steps; i++) {
+        const z = Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+        w.push(w[i] + z / Math.sqrt(steps));
+      }
+      return w;
+    });
+    bridges = sample.map(w => w.map((v, i) => v - i / steps * w[steps]));
+    // Keep the axes fixed when switching between the two views.
+    span = Math.max(1.25, ...sample.flat().map(Math.abs), ...bridges.flat().map(Math.abs));
+  }
+  function add(tag, props) {
+    const elem = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, val] of Object.entries(props)) elem.setAttribute(key, val);
+    group.append(elem);
+    return elem;
+  }
+  function draw() {
+    group.replaceChildren();
+    const curves = bridge ? bridges : sample;
+    const x = i => +(12 + 496 * i / steps).toFixed(2);
+    const y = v => +(150 - v * 135 / span).toFixed(2);
+    for (let i = 0; i <= 8; i++) {
+      add('path', { d: 'M' + x(steps*i/8) + ' 9v282', class: 'guide' });
+    }
+    add('path', { d: 'M4 150H516', class: 'zero' });
+    curves.forEach((curve, index) => {
+      const highlight = index === curves.length - 1;
+      const line = add('polyline', {
+        points: curve.map((v, i) => x(i) + ',' + y(v)).join(' '),
+        class: highlight ? 'trace featured' : 'trace'
+      });
+      if (highlight && !motionPreference.matches) {
+        const length = line.getTotalLength();
+        line.animate([{strokeDasharray: length, strokeDashoffset: length},
+                      {strokeDasharray: length, strokeDashoffset: 0}], {duration: 1850, easing:'ease-out'});
+      }
+    });
+    for (const i of [0, steps]) {
+      add('circle', { cx: x(i), cy: y(curves[curves.length - 1][i]), r: 4.2, class: 'endpoint' });
+    }
+    controls.forEach(b => b.setAttribute('aria-pressed', String(Boolean(+b.dataset.bridge) === bridge)));
+    note.textContent = bridge ? '24 simulated paths, conditioned to return to zero.' : 'The same 24 paths, with no constraint on where they end.';
+  }
+  controls.forEach(b => b.addEventListener('click', () => {
+    bridge = b.dataset.bridge === '1';
+    draw();
+  }));
+  document.querySelector('.resample').addEventListener('click', () => { simulate(); draw(); });
+  motionPreference.addEventListener('change', draw);
+  simulate();
+  draw();
+}
+initSimulation();
+
+const filters = document.querySelector('#filters');
+const projects = document.querySelectorAll('[data-area]');
+function selectArea(area) {
+  for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.filter === area));
+  for (const project of projects) project.hidden = area !== 'all' && project.dataset.area !== area;
+  for (const group of document.querySelectorAll('.studies, .project-list')) {
+    group.hidden = !group.querySelector('article:not([hidden])');
+  }
+}
+filters.hidden = false;
+for (const b of filters.children) b.addEventListener('click', () => selectArea(b.dataset.filter));
+
+// Keep long-standing links from publications, résumés and other sites usable.
+function followProject() {
+  const old = { 'ai-llm':'gestaltmml', 'quant-finance':'green-alpha', 'archived-quant-harness':'backtesting' };
+  const id = location.hash.slice(1);
+  const target = document.getElementById(old[id] || id);
+  if (!target || !target.matches('[data-area]')) return;
+  if (target.hidden) selectArea('all');
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', followProject);
+followProject();
+
 const walk = document.querySelector('.walk-print');
 const motionButton = walk.querySelector('.motion-switch');
 const paths = Array.from(walk.querySelectorAll('img[data-animation]'));
@@ -84,7 +178,7 @@ if (tourDialog && typeof tourDialog.showModal === 'function') {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const preview = link.closest('figure')?.querySelector('img');
-      const projectTitle = link.closest('article')?.querySelector('h4')?.textContent;
+      const projectTitle = link.closest('article')?.querySelector('h3')?.textContent;
       tourTitle.textContent = link.dataset.tour || projectTitle || 'Project figure';
       original.href = link.href;
       tourImage.src = link.href;

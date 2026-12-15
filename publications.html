@@ -1,212 +1,187 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <title>Publications · Jeremy D. Wu</title>
-    <meta content="Jeremy D. Wu’s portfolio of AI, econometrics and quantitative research." name="description"/>
-    <link href="favicon.svg" rel="icon"/>
-    <link href="styles.css" rel="stylesheet"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Publications — Jeremy D. Wu</title>
+    <meta name="description" content="Research papers and code by Jeremy D. Wu (Da Wu) in AI, econometrics, causal inference and mathematics.">
+    <link rel="canonical" href="https://dwuuuuuu.github.io/publications.html">
+    <link href="favicon.svg" rel="icon">
+    <link href="styles.css?v=20261215" rel="stylesheet">
+    <script src="publications.js" defer></script>
   </head>
-  <body>
+  <body class="page-publications">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a class="brand" href="index.html"><i aria-hidden="true">W</i> Jeremy D. Wu</a>
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt="">Jeremy D. Wu</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
+        <a href="index.html">Work</a>
         <a aria-current="page" href="publications.html">Publications</a>
         <a href="about.html">About</a>
         <a href="resume.html">Résumé</a>
+        <a href="https://github.com/DWuuuuuu">GitHub ↗</a>
       </nav>
     </header>
     <main id="main">
       <div class="pagehead">
         <h1>Publications</h1>
-        <p>Four areas of research, from language models to random geometry. Most papers appear under Da Wu. A dagger (†) marks joint first authorship.</p>
-        <a href="https://scholar.google.com/citations?user=RGvMvRIAAAAJ&amp;hl=en">Google Scholar ↗</a>
+        <p>I publish most of my research as Da Wu. A dagger (†) marks joint first authorship.</p>
+        <div class="links"><a href="https://scholar.google.com/citations?user=RGvMvRIAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="publications.bib" download>Download BibTeX ↓</a></div>
       </div>
       <div class="catalog">
         <aside>
+          <div class="paper-tools" hidden>
+            <label for="search">Search publications</label>
+            <input type="search" id="search" placeholder="Topic, author or year">
+            <p id="result-count" role="status"></p>
+          </div>
           <nav aria-label="Research areas">
-            <h2>Research areas</h2>
-            <a href="#ai">AI &amp; machine learning <span>7</span></a>
-            <a href="#causal">Causal inference <span>2</span></a>
+            <a href="#ai">Clinical AI &amp; machine learning <span>7</span></a>
+            <a href="#causal">Causal inference &amp; population health <span>2</span></a>
             <a href="#econometrics">Econometrics <span>1</span></a>
-            <a href="#probability">Probability &amp; statistics <span>4</span></a>
+            <a href="#probability">Probability &amp; mathematics <span>7</span></a>
           </nav>
         </aside>
         <div>
-          <section class="pubgroup" id="ai">
-            <h2>AI &amp; machine learning</h2>
-            <ol>
-              <li class="citation">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1016/j.patter.2026.101544">Multimodal integrated knowledge transfer to large language models through preference optimization with biomedical applications</a></h3>
-                  <p>Zhanliang Wang†, <strong>Da Wu</strong>†, Quan M. Nguyen, Zhuoran Xu, Kai Wang</p>
-                  <p class="venue">Patterns 7(8), 101544, 2026. Spotlight, ICML 2025 GenBio Workshop</p>
-                  <a href="https://github.com/WGLab/MINT-LLM">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Accepted conference paper</small>
-                  <h3><a href="https://arxiv.org/abs/2312.15320">GestaltMML: enhancing rare genetic disease diagnosis through multimodal machine learning combining facial images and clinical text</a></h3>
-                  <p><strong>Da Wu</strong>, Zhanliang Wang, Hongzhuo Chen, et al.</p>
-                  <p class="venue">2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), accepted</p>
-                  <details class="authors">
-                    <summary>All 15 authors</summary>
-                    <p><strong>Da Wu</strong>, Zhanliang Wang, Hongzhuo Chen, Jingye Yang, Cong Liu, Tzung-Chien Hsieh, Elaine Marchi, Justin Blair, Peter Krawitz, Chunhua Weng, Wendy Chung, Gholson J. Lyon, Ian D. Krantz, Jennifer M. Kalish, Kai Wang</p>
-                  </details>
-                  <a href="https://github.com/WGLab/GestaltMML">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1038/s41746-026-02733-z">Interpretable fine-tuned large language models facilitate making genetic test decisions for rare diseases</a></h3>
-                  <p>Quan M. Nguyen, Fangyi Chen, Cong Liu, Ian M. Campbell, Gongbo Zhang, <strong>Da Wu</strong>, et al.</p>
-                  <p class="venue">npj Digital Medicine, 2026</p>
-                  <details class="authors">
-                    <summary>All 13 authors</summary>
-                    <p>Quan M. Nguyen, Fangyi Chen, Cong Liu, Ian M. Campbell, Gongbo Zhang, Da Wu, Katherine M. Szigety, Sarah E. Sheppard, Priyanka Ahimaz, Casey N. Ta, Wendy K. Chung, Chunhua Weng, Kai Wang</p>
-                  </details>
-                  <a href="https://github.com/WGLab/RareDAI">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1002/mdb2.70033">Integrating Chain-of-Thought and Retrieval Augmented Generation Enhances Rare Disease Diagnosis from Clinical Notes</a></h3>
-                  <p>Zhanliang Wang†, <strong>Da Wu</strong>†, Quan Nguyen, Kai Wang</p>
-                  <p class="venue">Medicine Bulletin 2(2), 167–183, 2026</p>
-                  <a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2024</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3 id="reversal-curse"><a href="https://doi.org/10.1016/j.patter.2024.101030">Exploring the reversal curse and other deductive logical reasoning in BERT and GPT-based large language models</a></h3>
-                  <p><strong>Da Wu</strong>†, Jingye Yang†, Kai Wang</p>
-                  <p class="venue">Patterns 5(9), 101030, 2024</p>
-                  <a href="https://github.com/WGLab/Reversal_Curse">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2024</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1016/j.patter.2023.100887">Enhancing phenotype recognition in clinical notes using large language models: PhenoBCBERT and PhenoGPT</a></h3>
-                  <p>Jingye Yang, Cong Liu, Wendy Deng, <strong>Da Wu</strong>, Chunhua Weng, Yunyun Zhou, Kai Wang</p>
-                  <p class="venue">Patterns 5(1), 2024</p>
-                  <a href="https://github.com/WGLab/PhenoGPT">GitHub ↗</a>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2023</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1016/j.patter.2023.100860">Classification of integers based on residue classes via modern deep learning algorithms</a></h3>
-                  <p><strong>Da Wu</strong>, Jingye Yang, Mian Umair Ahsan, Kai Wang</p>
-                  <p class="venue">Patterns 4(12), 2023</p>
-                  <a href="https://github.com/WGLab/Integer_divsibility">GitHub ↗</a> ·
-                  <a href="https://doi.org/10.5281/zenodo.8327655">Archived code release ↗</a>
-                </div>
-              </li>
-            </ol>
-          </section>
-          <section class="pubgroup" id="causal">
-            <h2>Causal inference</h2>
-            <ol>
-              <li class="citation">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1002/aur.70378">Characterizing Autism Phenotype Onset in the Electronic Health Records to Enable Age-Specific Screening</a></h3>
-                  <p>Fangyi Chen, Jerard Kneifati‐Hayek, Charlotte Zelin, <strong>Da Wu</strong>, et al.</p>
-                  <p class="venue">Autism Research, 2026</p>
-                  <details class="authors">
-                    <summary>All 10 authors</summary>
-                    <p>Fangyi Chen, Jerard Kneifati‐Hayek, Charlotte Zelin, Da Wu, Quan M. Nguyen, Casey N. Ta, Cong Liu, Kai Wang, Wendy K. Chung, Chunhua Weng</p>
-                  </details>
-                </div>
-              </li>
-              <li class="citation" id="three-sided-testing">
-                <div class="stamp">2026</div>
-                <div>
-                  <small>Preprint</small>
-                  <h3>Three-sided Testing with Two Control Groups with an Application to an Observational Study of the Impact of High School Football Participation on Subsequent Cognitive Functioning</h3>
-                  <p>Iris Horng†, <strong>Da Wu</strong>†, Sameer K. Deshpande, Dylan S. Small</p>
-                  <p class="venue">Preprint · arXiv posting pending</p>
-                  <p>Iris Horng presented this work at the Joint Statistical Meetings on August 4, 2026.</p>
-                  <p><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/files.cfm?id=327c73068f4a">Presentation slides (PowerPoint)</a> · <a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/abstract.cfm?sid=9098&amp;tid=9189">Talk abstract</a></p>
-                </div>
-              </li>
-            </ol>
-          </section>
-          <section class="pubgroup" id="econometrics">
-            <h2>Econometrics</h2>
-            <ol>
-              <li class="citation">
-                <div class="stamp">2025</div>
-                <div>
-                  <small>Working paper</small>
-                  <h3>Estimating Value Creation in Commercial Real Estate from Green Certification</h3>
-                  <p>Charles W. Calomiris, <strong>Jeremy Wu</strong></p>
-                  <p class="venue">Mina Analytics working paper, 2025. Available on request</p>
-                  <a href="mina.html">Model case study</a> ·
-                  <a href="mailto:jeremywu12345@gmail.com?subject=Mina%20Analytics%20working%20paper">Request paper</a>
-                </div>
-              </li>
-            </ol>
-          </section>
-          <section class="pubgroup" id="probability">
-            <h2>Probability &amp; statistics</h2>
-            <ol>
-              <li class="citation">
-                <div class="stamp">2066</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.1007/s10959-022-01234-5">Asymptotic Properties of Random Contingency Tables with Uniform Margin</a></h3>
-                  <p><strong>Da Wu</strong></p>
-                  <p class="venue">Journal of Theoretical Probability 36, 2066–2092, 2023</p>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2023</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.30757/alea.v20-51">On Properties of Random Binary Contingency Tables with Non-Uniform Margin</a></h3>
-                  <p><strong>Da Wu</strong></p>
-                  <p class="venue">ALEA, Latin American Journal of Probability and Mathematical Statistics 20, 1367–1383, 2023</p>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2023</div>
-                <div>
-                  <small>Journal article</small>
-                  <h3><a href="https://doi.org/10.47443/cm.2023.037">Asymptotic Enumeration of Binary Contingency Tables and Comparison with Independence Heuristic</a></h3>
-                  <p><strong>Da Wu</strong></p>
-                  <p class="venue">Contributions to Mathematics 8, 16–23, 2023</p>
-                </div>
-              </li>
-              <li class="citation">
-                <div class="stamp">2023</div>
-                <div>
-                  <small>Preprint</small>
-                  <h3><a href="https://arxiv.org/abs/2302.13992">The SLE Bubble Measure via Conformal Welding of Quantum Surfaces</a></h3>
-                  <p><strong>Da Wu</strong></p>
-                  <p class="venue">arXiv:2302.13992, 2023</p>
-                  <a href="https://www.proquest.com/openview/acb2cfdb513656eef041118e019f2f57/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">PhD thesis</a>
-                </div>
-              </li>
-            </ol>
-          </section>
+        <section id="ai" class="pubgroup">
+          <h2>Clinical AI &amp; machine learning</h2>
+          <ol>
+            <li class="citation" id="mint-llm" data-keywords="ORPO Llama preference tuning multimodal">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; MINT-LLM</div>
+              <h3><a href="https://doi.org/10.1016/j.patter.2026.101544">Multimodal integrated knowledge transfer to large language models through preference optimization with biomedical applications</a></h3>
+              <p>Zhanliang Wang†, <strong>Da Wu</strong>†, Quan M. Nguyen, Zhuoran Xu, Kai Wang</p>
+              <p class="venue">Patterns 7(8), 101544 (2026). ICML 2025 GenBio Workshop spotlight.</p>
+              <div class="links"><a href="https://doi.org/10.1016/j.patter.2026.101544">Journal ↗</a><a href="https://arxiv.org/abs/2505.05736">arXiv ↗</a><a href="https://github.com/WGLab/MINT-LLM">GitHub ↗</a><a href="index.html#mint-llm">Project →</a></div>
+            </li>
+            <li class="citation" id="gestaltmml" data-keywords="ViLT clinical diagnosis transformer">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; GestaltMML</div>
+              <h3><a href="https://arxiv.org/abs/2312.15320">GestaltMML: Enhancing Rare Genetic Disease Diagnosis through Multimodal Machine Learning Combining Facial Images and Clinical Text</a></h3>
+              <details class="authors"><summary>Da Wu, et al. &nbsp; Show all 15 authors</summary><p><strong>Da Wu</strong>, Zhanliang Wang, Hongzhuo Chen, Jingye Yang, Cong Liu, Tzung-Chien Hsieh, Elaine Marchi, Justin Blair, Peter Krawitz, Chunhua Weng, Wendy Chung, Gholson J. Lyon, Ian D. Krantz, Jennifer M. Kalish, Kai Wang</p></details>
+              <p class="venue">IEEE International Conference on Bioinformatics and Biomedicine (BIBM), paper B2212</p>
+              <div class="links"><a href="https://arxiv.org/abs/2312.15320">arXiv ↗</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B2212">Conference program ↗</a><a href="https://github.com/WGLab/GestaltMML">GitHub ↗</a><a href="index.html#gestaltmml">Benchmark →</a></div>
+            </li>
+            <li class="citation" id="raredai" data-keywords="Llama 3.1">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; RareDAI</div>
+              <h3><a href="https://doi.org/10.1038/s41746-026-02733-z">Interpretable fine-tuned large language models facilitate making genetic test decisions for rare diseases</a></h3>
+              <details class="authors"><summary>Quan M. Nguyen, et al. &nbsp; Show all 13 authors</summary><p>Quan M. Nguyen, Fangyi Chen, Cong Liu, Ian M. Campbell, Gongbo Zhang, <strong>Da Wu</strong>, Katherine M. Szigety, Sarah E. Sheppard, Priyanka Ahimaz, Casey N. Ta, Wendy K. Chung, Chunhua Weng, Kai Wang</p></details>
+              <p class="venue">npj Digital Medicine 9(1), 608 (2026)</p>
+              <div class="links"><a href="https://doi.org/10.1038/s41746-026-02733-z">Journal ↗</a><a href="https://github.com/WGLab/RareDAI">GitHub ↗</a></div>
+            </li>
+            <li class="citation" id="cot-rag" data-keywords="FAISS PubMedBERT DeepSeek ColBERTv2">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; CoT-RAG</div>
+              <h3><a href="https://doi.org/10.1002/mdb2.70033">Integrating Chain-of-Thought and Retrieval Augmented Generation Enhances Rare Disease Diagnosis From Clinical Notes</a></h3>
+              <p>Zhanliang Wang†, <strong>Da Wu</strong>†, Quan Nguyen, Kai Wang</p>
+              <p class="venue">Medicine Bulletin 2(2), 167–183 (2026)</p>
+              <div class="links"><a href="https://doi.org/10.1002/mdb2.70033">Journal ↗</a><a href="https://arxiv.org/abs/2503.12286">arXiv ↗</a><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">GitHub ↗</a><a href="index.html#cot-rag">Project →</a></div>
+            </li>
+            <li class="citation" id="reversal-curse" data-keywords="">
+              <div class="eyebrow">2024 &nbsp; / &nbsp; Reasoning and generalization</div>
+              <h3><a href="https://doi.org/10.1016/j.patter.2024.101030">Exploring the reversal curse and other deductive logical reasoning in BERT and GPT-based large language models</a></h3>
+              <p><strong>Da Wu</strong>†, Jingye Yang†, Kai Wang</p>
+              <p class="venue">Patterns 5(9), 101030 (2024)</p>
+              <div class="links"><a href="https://doi.org/10.1016/j.patter.2024.101030">Journal ↗</a><a href="https://arxiv.org/abs/2312.03633">arXiv ↗</a><a href="https://github.com/WGLab/Reversal_Curse">GitHub ↗</a></div>
+            </li>
+            <li class="citation" id="phenogpt" data-keywords="HPO ontology LoRA phenotyping">
+              <div class="eyebrow">2024 &nbsp; / &nbsp; PhenoGPT</div>
+              <h3><a href="https://doi.org/10.1016/j.patter.2023.100887">Enhancing phenotype recognition in clinical notes using large language models: PhenoBCBERT and PhenoGPT</a></h3>
+              <p>Jingye Yang, Cong Liu, Wendy Deng, <strong>Da Wu</strong>, Chunhua Weng, Yunyun Zhou, Kai Wang</p>
+              <p class="venue">Patterns 5(1), 100887 (2024)</p>
+              <div class="links"><a href="https://doi.org/10.1016/j.patter.2023.100887">Journal ↗</a><a href="https://arxiv.org/abs/2308.06294">arXiv ↗</a><a href="https://github.com/WGLab/PhenoGPT">GitHub ↗</a><a href="index.html#phenogpt">Project →</a></div>
+            </li>
+            <li class="citation" id="integer-classes" data-keywords="Fourier series divisibility">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; Numerical reasoning</div>
+              <h3><a href="https://doi.org/10.1016/j.patter.2023.100860">Classification of integers based on residue classes via modern deep learning algorithms</a></h3>
+              <p><strong>Da Wu</strong>, Jingye Yang, Mian Umair Ahsan, Kai Wang</p>
+              <p class="venue">Patterns 4(12), 100860 (2023)</p>
+              <div class="links"><a href="https://doi.org/10.1016/j.patter.2023.100860">Journal ↗</a><a href="https://arxiv.org/abs/2304.01333">arXiv ↗</a><a href="https://github.com/WGLab/Integer_divsibility">GitHub ↗</a><a href="https://doi.org/10.5281/zenodo.8327655">Archived code ↗</a></div>
+            </li>
+          </ol>
+        </section>
+        <section id="causal" class="pubgroup">
+          <h2>Causal inference &amp; population health</h2>
+          <ol>
+            <li class="citation" id="three-sided-testing" data-keywords="equivalence sensitivity confounding three sided">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; Observational study</div>
+              <h3>Three-sided Testing with Two Control Groups with an Application to an Observational Study of the Impact of High School Football Participation on Subsequent Cognitive Functioning</h3>
+              <p>Iris Horng†, <strong>Da Wu</strong>†, Sameer K. Deshpande, Dylan S. Small</p>
+              <p class="venue">Manuscript. Iris Horng presented the study at the Joint Statistical Meetings, August 2026.</p>
+              <div class="links"><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/abstract.cfm?sid=9098&amp;tid=9189">JSM abstract ↗</a><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/files.cfm?id=327c73068f4a">Slides (PowerPoint) ↗</a><a href="index.html#two-controls">Study design →</a></div>
+            </li>
+            <li class="citation" id="autism-onset" data-keywords="">
+              <div class="eyebrow">2026 &nbsp; / &nbsp; Longitudinal records</div>
+              <h3><a href="https://doi.org/10.1002/aur.70378">Characterizing Autism Phenotype Onset in the Electronic Health Records to Enable Age-Specific Screening</a></h3>
+              <details class="authors"><summary>Fangyi Chen, et al. &nbsp; Show all 10 authors</summary><p>Fangyi Chen, Jerard Kneifati‐Hayek, Charlotte Zelin, <strong>Da Wu</strong>, Quan M. Nguyen, Casey N. Ta, Cong Liu, Kai Wang, Wendy K. Chung, Chunhua Weng</p></details>
+              <p class="venue">Autism Research 19(11), e70378 (2026)</p>
+              <div class="links"><a href="https://doi.org/10.1002/aur.70378">Journal ↗</a></div>
+            </li>
+          </ol>
+        </section>
+        <section id="econometrics" class="pubgroup">
+          <h2>Econometrics</h2>
+          <ol>
+            <li class="citation" id="green-alpha" data-keywords="green alpha hedonic pricing LEED energy star rents">
+              <div class="eyebrow">2025 &nbsp; / &nbsp; Mina Analytics</div>
+              <h3>Estimating Value Creation in Commercial Real Estate from Green Certification</h3>
+              <p>Charles W. Calomiris, <strong>Jeremy Wu</strong></p>
+              <p class="venue">Mina Analytics working paper, November 2025. Available on request.</p>
+              <div class="links"><a href="mina.html">Model and reports →</a><a href="mailto:jeremywu12345@gmail.com?subject=Mina%20Analytics%20working%20paper">Request paper</a></div>
+            </li>
+          </ol>
+        </section>
+        <section id="probability" class="pubgroup">
+          <h2>Probability &amp; mathematics</h2>
+          <ol>
+            <li class="citation" id="dissertation" data-keywords="">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; PhD dissertation</div>
+              <h3><a href="https://arxiv.org/abs/2612.21438">Topics in Random Conformal Geometry: SLE Bubble Measures, Conformal Weldings of Liouville Quantum Gravity Surfaces, and Applications</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">University of Pennsylvania, 2023. Revised dissertation posted in December 2026.</p>
+              <div class="links"><a href="https://arxiv.org/abs/2612.21438">Revised dissertation ↗</a><a href="https://www.proquest.com/openview/acb2cfdb513656eef041118e019f2f57/1?pq-origsite=gscholar&amp;cbl=18750&amp;diss=y">Original record ↗</a></div>
+            </li>
+            <li class="citation" id="sle-bubble" data-keywords="">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; Random geometry</div>
+              <h3><a href="https://arxiv.org/abs/2302.13992">The SLE Bubble Measure via Conformal Welding of Quantum Surfaces</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">Preprint, arXiv:2302.13992. Version 5 posted December 2026.</p>
+              <div class="links"><a href="https://arxiv.org/abs/2302.13992">Latest version ↗</a></div>
+            </li>
+            <li class="citation" id="uniform-margins" data-keywords="">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; Probability</div>
+              <h3><a href="https://doi.org/10.1007/s10959-022-01234-5">Asymptotic Properties of Random Contingency Tables with Uniform Margin</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">Journal of Theoretical Probability 36(4), 2066–2092 (2023)</p>
+              <div class="links"><a href="https://doi.org/10.1007/s10959-022-01234-5">Journal ↗</a><a href="https://arxiv.org/abs/2010.05331">arXiv ↗</a></div>
+            </li>
+            <li class="citation" id="binary-tables" data-keywords="">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; Probability</div>
+              <h3><a href="https://doi.org/10.30757/alea.v20-51">On Properties of Random Binary Contingency Tables with Non-Uniform Margin</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">ALEA, Latin American Journal of Probability and Mathematical Statistics 20(2), 1367–1383 (2023)</p>
+              <div class="links"><a href="https://doi.org/10.30757/alea.v20-51">Journal ↗</a><a href="https://arxiv.org/abs/2002.12559">arXiv ↗</a></div>
+            </li>
+            <li class="citation" id="table-enumeration" data-keywords="">
+              <div class="eyebrow">2023 &nbsp; / &nbsp; Combinatorics</div>
+              <h3><a href="https://doi.org/10.47443/cm.2023.037">Asymptotic enumeration of binary contingency tables and comparison with independence heuristic</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">Contributions to Mathematics 8, 16–23 (2023)</p>
+              <div class="links"><a href="https://doi.org/10.47443/cm.2023.037">Journal ↗</a><a href="https://arxiv.org/abs/2010.12969">arXiv ↗</a></div>
+            </li>
+            <li class="citation" id="nonuniform-note" data-keywords="">
+              <div class="eyebrow">2020 &nbsp; / &nbsp; Combinatorics</div>
+              <h3><a href="https://arxiv.org/abs/2010.05124">A Short Note on Asymptotic Enumeration of Contingency Tables with Non-Uniform Margins</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">Preprint, arXiv:2010.05124. Revised September 2022.</p>
+              <div class="links"><a href="https://arxiv.org/abs/2010.05124">arXiv ↗</a></div>
+            </li>
+            <li class="citation" id="real-multiplication" data-keywords="">
+              <div class="eyebrow">2019 &nbsp; / &nbsp; Undergraduate mathematics</div>
+              <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=RGvMvRIAAAAJ&amp;citation_for_view=RGvMvRIAAAAJ:ufrVoPGSRksC">Real Multiplication and Rank One Abelian Stark’s Conjecture</a></h3>
+              <p><strong>Da Wu</strong></p>
+              <p class="venue">McGill University. Listed in my Google Scholar profile.</p>
+              <div class="links"><a href="https://scholar.google.com/citations?user=RGvMvRIAAAAJ&amp;hl=en">Scholar profile ↗</a></div>
+            </li>
+          </ol>
+        </section>
         </div>
       </div>
     </main>

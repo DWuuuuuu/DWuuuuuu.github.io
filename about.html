@@ -1,57 +1,48 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <title>About · Jeremy D. Wu</title>
-    <meta content="Jeremy D. Wu’s portfolio of AI, econometrics and quantitative research." name="description"/>
-    <link href="favicon.svg" rel="icon"/>
-    <link href="styles.css" rel="stylesheet"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About — Jeremy D. Wu</title>
+    <meta name="description" content="Jeremy D. Wu, mathematician and applied researcher in probability, machine learning and econometrics.">
+    <link rel="canonical" href="https://dwuuuuuu.github.io/about.html">
+    <link href="favicon.svg" rel="icon">
+    <link href="styles.css?v=20261215" rel="stylesheet">
   </head>
-  <body>
+  <body class="page-about">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a class="brand" href="index.html"><i aria-hidden="true">W</i> Jeremy D. Wu</a>
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt="">Jeremy D. Wu</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
+        <a href="index.html">Work</a>
         <a href="publications.html">Publications</a>
         <a aria-current="page" href="about.html">About</a>
         <a href="resume.html">Résumé</a>
+        <a href="https://github.com/DWuuuuuu">GitHub ↗</a>
       </nav>
     </header>
     <main id="main">
-      <div class="pagehead">
-        <h1>About me</h1>
-      </div>
+      <div class="pagehead"><h1>About me</h1></div>
       <div class="about-layout">
-      <article class="reading">
-        <section class="intro">
-          <p>I came to AI through probability. During my PhD at Penn, I studied random geometry and earned a master’s in statistics at Wharton. My work in causal inference asks how much we can learn from comparisons in observational data. One example is our study of high school football participation and cognitive functioning later in life. <a href="publications.html#three-sided-testing">Read the preprint entry</a></p>
-          <p>At Children’s Hospital of Philadelphia, I developed GestaltMML to bring facial images and clinical text into the same rare-disease model. At Mina Analytics, I used building and lease data to estimate how the value of green certification varies from one property to another.</p>
-          <p>At Epigram, I build quantitative interview problems with multiple verified solutions. They give me a way to examine how a reasoning model reaches an answer. I’m interested in carrying that attention to measurement into clinical AI and into research on how AI changes economic decisions.</p>
-        </section>
-        <section>
-          <h2>Service</h2>
-          <p>Peer reviewer for NeurIPS, ICML, ICLR, PNAS, the Journal of Biomedical Informatics, and Artificial Intelligence in Medicine.</p>
-        </section>
-        <p><a href="resume.html">Read my résumé →</a>   <a href="publications.html">Browse publications →</a></p>
-      </article>
-      <aside class="focus-panel" aria-labelledby="focus-title">
-        <h2 id="focus-title">Explore my work</h2>
-        <a href="epigram.html"><strong>Mathematical reasoning →</strong><span>Try one Epigram problem with two verified solutions.</span></a>
-        <a href="index.html#ai-llm"><strong>Multimodal AI →</strong><span>Compare GestaltMML with an image-only model.</span></a>
-        <a href="mina.html#maps"><strong>Econometrics →</strong><span>Explore modeled lease premiums across ZIP codes.</span></a>
-        <a href="publications.html#probability"><strong>Probability theory →</strong><span>Read my work on random tables and conformal geometry.</span></a>
-      </aside>
+        <article class="reading" id="path-title">
+          <p>I’m Jeremy Wu. I trained as a probabilist at the University of Pennsylvania, where I also earned a master’s in statistics at Wharton. My <a href="https://arxiv.org/abs/2612.21438">dissertation</a> studies how random curves divide random surfaces.</p>
+          <p>In my applied work, I often start with a comparison. At Children’s Hospital of Philadelphia, I wanted to know what clinical notes add to a facial image when ranking rare diagnoses. I built <a href="index.html#gestaltmml">GestaltMML</a> to combine those inputs. We later used the model’s rankings to train a smaller language model that only needs text.</p>
+          <p>At <a href="mina.html">Mina Analytics</a>, I faced a different version of the same problem. Certified offices often command higher rents, but they also tend to be newer. I used broker descriptions and property data to model how much of the difference could be explained by amenities, location and age.</p>
+          <p>In a separate collaboration with Iris Horng, Sameer Deshpande and Dylan Small, I studied how the choice of a <a href="index.html#two-controls">control group</a> shapes what we can infer about high school football and later cognitive health.</p>
+          <h2 id="interests">Current interests</h2>
+          <p>I’m interested in how people use AI in decisions, how to test a model’s reasoning, and how to turn those tests into better training data. I’m exploring these questions through <a href="epigram.html">Epigram</a>, where I check mathematical solutions by hand, and <a href="index.html#fieldangle">Fieldangle</a>, where creators compare edits with the source recording.</p>
+          <h2>Academic service</h2>
+          <p>I’ve reviewed for NeurIPS, ICML, ICLR, PNAS, the Journal of Biomedical Informatics and Artificial Intelligence in Medicine.</p>
+        </article>
+        <aside class="focus-panel">
+          <h2 id="focus-title">Background</h2>
+          <p>PhD in Mathematics<br>University of Pennsylvania</p>
+          <p>MA in Statistics<br>The Wharton School</p>
+          <p>BSc in Honours Mathematics<br>McGill University</p>
+          <div class="links"><a href="resume.html">Résumé →</a><a href="publications.html">Publications →</a></div>
+          <a href="mailto:jeremywu12345@gmail.com">jeremywu12345@gmail.com</a>
+        </aside>
       </div>
-      <section class="career-path" aria-labelledby="path-title">
-        <h2 id="path-title">Research and product roles</h2>
-        <ol>
-          <li><time datetime="2025-11">Nov 2025 – present</time><div><h3>Epigram</h3><p>Head of Product · Quantitative reasoning and interview practice</p></div></li>
-          <li><time datetime="2024-02">Feb 2024 – Oct 2025</time><div><h3>Mina Analytics</h3><p>Head of Quantitative Research · Commercial real estate econometrics</p></div></li>
-          <li><time datetime="2023-07">Jul 2023 – Jun 2025</time><div><h3>Children’s Hospital of Philadelphia</h3><p>Research Postdoctoral Fellow · Multimodal models and clinical AI</p></div></li>
-        </ol>
-      </section>
     </main>
     <footer>
       <strong>Jeremy D. Wu</strong>

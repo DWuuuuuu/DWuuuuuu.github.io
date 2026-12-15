@@ -1,37 +1,46 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <title>Mina Analytics · Jeremy D. Wu</title>
-    <meta content="Jeremy D. Wu’s work on Mina Analytics’ building-level lease revenue model, with published certification estimates for California and Florida." name="description"/>
-    <link href="favicon.svg" rel="icon"/>
-    <link href="styles.css" rel="stylesheet"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Green alpha in office rents — Jeremy D. Wu</title>
+    <meta name="description" content="A property-level hedonic model of office lease premiums for LEED and Energy Star certification at Mina Analytics.">
+    <link rel="canonical" href="https://dwuuuuuu.github.io/mina.html">
+    <link href="favicon.svg" rel="icon">
+    <link href="styles.css?v=20261215" rel="stylesheet">
   </head>
-  <body>
+  <body class="page-mina">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a class="brand" href="index.html"><i aria-hidden="true">W</i> Jeremy D. Wu</a>
+      <a class="brand" href="index.html"><img src="favicon.svg" width="34" height="34" alt="">Jeremy D. Wu</a>
       <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
+        <a href="index.html">Work</a>
         <a href="publications.html">Publications</a>
         <a href="about.html">About</a>
         <a href="resume.html">Résumé</a>
+        <a href="https://github.com/DWuuuuuu">GitHub ↗</a>
       </nav>
     </header>
-    <main id="main" class="mina-case">
+    <main id="main">
       <div class="pagehead">
-        <a href="index.html#quant-finance">← Quant Finance</a>
-        <h1>Mina Analytics<br><em>Real Estate Model</em></h1>
-        <p>Our goal at Mina was to put a property-level estimate on green alpha. In our 2025 working paper, Charles Calomiris and I studied what LEED and Energy Star certification could add to office lease revenue in California and Florida. That estimate gives an owner a starting point for deciding where certification is worth the investment.</p>
+        <a href="index.html#green-alpha">← Selected work</a>
+        <h1>Green alpha in <em>office rents</em></h1>
+        <p>How much more rent could an office earn with LEED or Energy Star certification? At Mina Analytics, we estimated the premium for individual buildings in California and Florida.</p>
       </div>
       <section class="mina-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <div><p>As Head of Quantitative Research, I co-authored the model with Chief Economist Charles W. Calomiris. I built the AI and NLP measurement layer and designed the econometric comparison. Moses Rahnama led the research program and built the underlying data pipeline.</p>
-        <p>Broker descriptions contain information that standard property records miss. I used language models to turn mentions of features such as rooftop decks into indicators, checked the results against hand-coded text, and used topic models to capture descriptions of finishes and accessibility.</p></div>
+        <div><p>As Head of Quantitative Research, I co-authored the model with Chief Economist Charles W. Calomiris. I turned property descriptions into model inputs and designed the econometric comparison. Moses Rahnama led the research program and built the underlying data pipeline.</p>
+        <p>Broker descriptions contain information that standard property records miss. I used GPT-4o to turn mentions of features such as rooftop decks into indicators, checked the results against hand-coded text, and used latent Dirichlet allocation to capture descriptions of finishes and accessibility.</p></div>
+      </section>
+      <section class="mina-section" id="model" aria-labelledby="valuation">
+        <h2 id="valuation">The pricing model</h2>
+        <div><p>In our November 2025 working paper, we fit separate hedonic regressions for California and Florida. Using more than 36,000 building-year observations, we estimated lease revenue per square foot from building and neighborhood attributes, then added certification and its interactions with those attributes.</p>
+        <p>We repeated forward selection on 100 random training samples and kept interaction terms that appeared in more than half. This allowed the estimated premium to vary with the property.</p>
+        <p>For LEED, the single-coefficient estimates were 6.1% in California and 5.9% in Florida. Averaging the property-level estimates after bounding them between 0% and 12% gave 8.3% and 3.9%, respectively. Both the specification and the bounds matter when comparing these results.</p>
+        <p><a href="publications.html#green-alpha">Calomiris and Wu, Table 4</a></p></div>
       </section>
       <section class="mina-section" aria-labelledby="states">
-        <div><h2 id="states">Compare the markets</h2><p>Estimated premium in lease revenue per square foot for an uncertified building obtaining certification.</p></div>
+        <div><h2 id="states">July 2025 estimates</h2><p>Our July primer modeled the potential premium for uncertified buildings. These figures and the maps below predate the November working paper.</p></div>
         <div class="mina-exhibit">
           <fieldset>
             <legend>Certification</legend>
@@ -81,7 +90,7 @@
           <li><a href="assets/mina/green-buildings-fl-ca.pdf">Green buildings in Florida and California</a> · Certification study</li>
           <li><a href="assets/mina/garage-parking-fl-ca.pdf">Garage parking in Florida and California</a> · Amenity study</li>
         </ul><p class="method-links">Methodology PDFs · <a href="assets/mina/rem-part-1-intro.pdf">Model overview</a> · <a href="assets/mina/rem-part-2-dataset.pdf">Dataset construction</a> · <a href="assets/mina/rem-part-3-coverage.pdf">Variable selection</a></p>
-        <p><a href="publications.html#econometrics">November 2025 working paper →</a></p></div>
+        <p><a href="publications.html#econometrics">November 2025 paper and access →</a></p></div>
       </section>
     </main>
     <footer>
