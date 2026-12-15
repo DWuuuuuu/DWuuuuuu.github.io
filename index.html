@@ -7,12 +7,12 @@
     <meta name="description" content="Jeremy D. Wu builds and evaluates models in clinical AI, econometrics, causal inference and probability. Explore interactive results, papers and code.">
     <link rel="canonical" href="https://dwuuuuuu.github.io/">
     <link href="favicon.svg" rel="icon">
-    <link href="styles.css?v=20261215-5" rel="stylesheet">
-    <script src="project-demos.js?v=20261215-5" defer></script>
-    <link rel="stylesheet" href="exhibits.css?v=1">
+    <link href="styles.css?v=20261215-7" rel="stylesheet">
+    <script src="project-demos.js?v=20261215-7" defer></script>
+    <link rel="stylesheet" href="exhibits.css?v=2">
     <script src="quantum-map.js" defer></script>
     <script src="surface.js" defer></script>
-    <script src="exhibits.js" defer></script>
+    <script src="exhibits.js?v=2" defer></script>
     <noscript><style>.surface-panel,.zoom-controls,.play-field,.fa-demo figcaption,.atlas .switches{display:none!important}.bridge svg, .bridge figcaption, #bridge-note { display: none }</style></noscript>
   </head>
   <body class="page-index">
@@ -32,8 +32,8 @@
         <div class="intro">
           <p class="eyebrow">Mathematics &amp; applied research</p>
           <h1>Modeling under<br><em>uncertainty</em></h1>
-          <p>I’m Jeremy Wu, a mathematician working across machine learning, econometrics and probability. I build models to rank rare diagnoses, estimate lease premiums and test how the choice of a control group affects a conclusion.</p>
-          <nav class="links" aria-label="Research profiles"><a href="portfolio.pdf">Portfolio PDF ↓</a><a href="#random-geometry">3D surface ↓</a><a href="https://scholar.google.com/citations?user=RGvMvRIAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="mailto:jeremywu12345@gmail.com">Email ↗</a></nav>
+          <p>I’m Jeremy Wu, a mathematician working across AI, econometrics and probability. I study what new evidence adds to a prediction, from a clinical note that changes a diagnosis ranking to a property listing that helps explain the rent.</p>
+          <nav class="links" aria-label="Portfolio, interactive geometry and contact"><a href="portfolio.pdf">Portfolio PDF ↓</a><a href="#quantum-surface">3D surface ↓</a><a href="https://scholar.google.com/citations?user=RGvMvRIAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="mailto:jeremywu12345@gmail.com">Email ↗</a></nav>
         </div>
         <figure class="bridge" id="walk-limit">
           <svg viewBox="0 0 520 300" role="img" aria-labelledby="sim-title sim-desc">
@@ -63,15 +63,15 @@
           </div>
           <p aria-live="polite" id="bridge-note">24 simulated paths, conditioned to return to zero.</p>
           <details class="walk-method" hidden><summary>Why the scaling works</summary>
-            <p>Each fair coin toss moves the path by ±1/√n over a time interval of 1/n. After n steps, the endpoint has variance one. As n grows, the interpolated walks converge in distribution to Brownian motion.</p>
-            <p>For a visual comparison, each coarser walk records the next time its finer walk moves one coarse step in either direction, then spaces those moves evenly in time.</p>
+            <p>Each fair coin toss moves the path up or down by 1/√n. We space the n steps evenly over one unit of time. Each step has variance 1/n, so the endpoint has variance one at every resolution. As n grows, the interpolated walks converge in distribution to Brownian motion.</p>
+            <p>The five views share coin tosses. For each coarser walk, we record the direction of each move by one full coarse step, then space those moves evenly. The Brownian motion tab shows a separate simulation.</p>
             <a href="https://www.math.ucsd.edu/~tkemp/285.LectureNotes.pdf#page=107">Donsker’s theorem ↗</a>
           </details>
         </figure>
       </section>
       <div id="work">
         <div class="group-head"><h2>Selected work</h2>
-          <div class="switches" id="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI</button><button type="button" data-filter="economics" aria-pressed="false">Economics &amp; inference</button><button type="button" data-filter="math" aria-pressed="false">Probability</button><button type="button" data-filter="products" aria-pressed="false">Products</button></div>
+          <div class="switches" id="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI</button><button type="button" data-filter="economics" aria-pressed="false">Economics<span> &amp; inference</span></button><button type="button" data-filter="math" aria-pressed="false">Probability</button><button type="button" data-filter="products" aria-pressed="false">Products</button></div>
         </div>
         <div class="studies">
           <article class="study" id="gestaltmml" data-area="ai">
@@ -85,9 +85,9 @@
                 <text x="82" y="55">Image</text><text x="82" y="120">Notes</text><text x="82" y="177">Age, sex</text><text x="235" y="176">Encoder</text><text x="379" y="177">Ranking</text>
               </svg></figure>
             <div class="project-text">
-              <p>I built a transformer that combines facial images, clinical notes and demographics to rank 528 rare disorders. It placed the correct diagnosis first in <strong>50.14%</strong> of cases in the frequent-disorder test set, versus 43.02% for the image-only ensemble.</p>
+              <p>I built a transformer that combines facial images, clinical notes and demographics to rank 528 rare disorders. For disorders with more than six patients in the database, it ranked the correct diagnosis first in <strong>50.14%</strong> of cases, up from 43.02% for an image-only ensemble.</p>
               <div class="links"><a href="https://arxiv.org/abs/2312.15320">Paper ↗</a><a href="https://github.com/WGLab/GestaltMML">GitHub ↗</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B2212">BIBM program ↗</a></div>
-              <details><summary>Compare the two test splits</summary><fieldset class="compare"><legend>Top-1 accuracy by disorder frequency</legend><input class="opt opt0" id="split0" name="split" type="radio" checked><label for="split0">Frequent</label><input class="opt opt1" id="split1" name="split" type="radio"><label for="split1">Rare</label><div class="panel panel0"><div class="barline"><span>GestaltMML</span><b>50.14%</b><div class="track"><div style="width:50.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>43.02%</b><div class="track"><div style="width:43.02%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>GestaltMML</span><b>24.14%</b><div class="track"><div style="width:24.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>19.77%</b><div class="track"><div style="width:19.77%"></div></div></div></div></fieldset></details><details><summary>Model architecture</summary><figure class="paper-plate"><a href="assets/gestalt-architecture.webp" aria-label="Enlarge the figure"><img src="assets/gestalt-architecture.webp" width="1600" height="710" loading="lazy" alt="Image patches and clinical text enter a shared transformer encoder. A classification head ranks candidate syndromes."/></a><figcaption>Image patches and clinical words enter the same encoder, so the model can learn relationships between them. <a href="https://arxiv.org/html/2312.15320v3#S3.F1">Wu et al., Fig. 1C</a> · Photo inputs omitted.</figcaption></figure></details>
+              <details><summary>Compare patient groups</summary><fieldset class="compare"><legend>Top-1 accuracy by patients per disorder</legend><input class="opt opt0" id="split0" name="split" type="radio" checked><label for="split0">More than 6</label><input class="opt opt1" id="split1" name="split" type="radio"><label for="split1">6 or fewer</label><div class="panel panel0"><div class="barline"><span>GestaltMML</span><b>50.14%</b><div class="track"><div style="width:50.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>43.02%</b><div class="track"><div style="width:43.02%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>GestaltMML</span><b>24.14%</b><div class="track"><div style="width:24.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>19.77%</b><div class="track"><div style="width:19.77%"></div></div></div></div></fieldset><p>These groups reflect how many patients in the GestaltMatcher Database have each disorder. All 528 disorders are rare. <a href="https://arxiv.org/html/2312.15320v3">Wu et al., Tables I and III ↗</a></p></details><details><summary>Model architecture</summary><figure class="paper-plate"><a href="assets/gestalt-architecture.webp" aria-label="Enlarge the figure"><img src="assets/gestalt-architecture.webp" width="1600" height="710" loading="lazy" alt="Image patches and clinical text enter a shared transformer encoder. A classification head ranks candidate syndromes."/></a><figcaption>Image patches and clinical words enter the same encoder, so the model can learn relationships between them. <a href="https://arxiv.org/html/2312.15320v3#S3.F1">Wu et al., Fig. 1C</a> · Photo inputs omitted.</figcaption></figure></details>
             </div>
           </article>
           <article class="study" id="mint-llm" data-area="ai">
@@ -103,29 +103,37 @@
               <g text-anchor="middle"><text x="70" y="44">Image + text</text><text x="235" y="44">Preferences</text><text x="404" y="44">Text only</text><text x="70" y="188">GestaltMML</text><text x="235" y="188">ORPO</text><text x="404" y="188">Llama 3B</text></g>
               </svg></figure>
             <div class="project-text">
-              <p>We used GestaltMML’s rankings to teach a text-only Llama 3.2-3B model with odds ratio preference optimization. On 386 test cases it put the diagnosis in the top ten <strong>52.99%</strong> of the time, versus 37.53% with supervised fine-tuning.</p>
+              <p>Could a text-only model learn from images? We used GestaltMML’s rankings to train Llama 3.2-3B-Instruct with odds ratio preference optimization (ORPO). On 386 cases, mean top-10 accuracy reached <strong>52.99%</strong>, versus 37.53% with supervised fine-tuning.</p>
               <div class="links"><a href="https://doi.org/10.1016/j.patter.2026.101544">Paper ↗</a><a href="https://github.com/WGLab/MINT-LLM">GitHub ↗</a><a href="assets/mint-training.gif" data-tour="How MINT transfers a teacher’s rankings">Training animation</a></div>
-              <details><summary>Compare training methods</summary><fieldset class="compare"><legend>Top-10 diagnostic accuracy · 386 cases</legend><input type="radio" class="opt opt0" name="mint-metric" id="mint-metric0" checked><label for="mint-metric0">MINT vs. supervised tuning</label><input type="radio" class="opt opt1" name="mint-metric" id="mint-metric1"><label for="mint-metric1">MINT vs. base</label><div class="panel panel0"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Supervised</span><b>37.53%</b><div class="track"><div style="width:37.53%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Base model</span><b>5.19%</b><div class="track"><div style="width:5.19%"></div></div></div></div></fieldset></details><details><summary>Teacher and student models</summary><figure class="paper-plate"><a href="assets/mint-framework.webp" aria-label="Enlarge the figure"><img src="assets/mint-teacher.webp" width="1350" height="472" loading="lazy" alt="The teacher encodes text and images, ranks predictions, and turns high- and low-ranked candidates into paired responses."/></a><figcaption>The teacher creates a preference dataset from its rankings. <a href="assets/mint-framework.webp">See all four training pipelines</a> · <a href="https://doi.org/10.1016/j.patter.2026.101544">Wang et al., Fig. 1</a>.</figcaption></figure></details><details class="loss-note"><summary>Explore the training loss</summary>
+              <details><summary>Compare training methods</summary><fieldset class="compare"><legend>Top-10 diagnostic accuracy · 386 cases</legend><input type="radio" class="opt opt0" name="mint-metric" id="mint-metric0" checked><label for="mint-metric0">MINT vs. supervised tuning</label><input type="radio" class="opt opt1" name="mint-metric" id="mint-metric1"><label for="mint-metric1">MINT vs. base</label><div class="panel panel0"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Supervised</span><b>37.53%</b><div class="track"><div style="width:37.53%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Base model</span><b>5.19%</b><div class="track"><div style="width:5.19%"></div></div></div></div></fieldset></details><details><summary>Teacher and student models</summary><figure class="paper-plate"><a href="assets/mint-framework.webp" aria-label="Enlarge the figure"><img src="assets/mint-teacher.webp" width="1350" height="472" loading="lazy" alt="The teacher encodes text and images, ranks predictions, and turns high- and low-ranked candidates into paired responses."/></a><figcaption>GestaltMML ranks diagnoses from images and notes. We put the confirmed diagnosis first in the preferred list and pair it with a list of low-ranked alternatives. The student sees only text at inference. <a href="assets/mint-framework.webp">See all four training pipelines</a> · <a href="https://doi.org/10.1016/j.patter.2026.101544">Wang et al., Fig. 1</a>.</figcaption></figure></details><details class="loss-note"><summary>Explore the training loss</summary>
                 <p class="equation" aria-label="ORPO loss equals the expected supervised loss plus lambda times the odds ratio loss">ℒ<sub>ORPO</sub> = 𝔼[ℒ<sub>SFT</sub> + λ ℒ<sub>OR</sub>]</p>
                 <p class="equation" aria-label="Odds ratio loss equals negative log sigmoid of the log odds of the preferred answer minus the log odds of the rejected answer">ℒ<sub>OR</sub> = −log σ(log odds<sub>preferred</sub> − log odds<sub>rejected</sub>)</p>
-                <p>The supervised term rewards reproducing the preferred answer. The odds-ratio term rewards assigning it higher odds than the rejected answer. The weight λ sets the balance.</p>
+                <p>The first term rewards reproducing the preferred list. The second rewards giving it higher odds than the rejected list. The weight λ controls that trade-off, and σ is the logistic function.</p>
               </details>
             </div>
           </article>
           <article class="study" id="cot-rag" data-area="ai">
             <div class="project-copy"><p class="eyebrow">Retrieval &amp; reasoning &nbsp; / &nbsp; CHOP</p><h3>CoT-RAG</h3></div>
-            <fieldset class="compare"><legend>Top-10 gene accuracy · DeepSeek-R1-Distill-Llama-70B</legend><input type="radio" class="opt opt0" name="order" id="order0" checked><label for="order0">CHOP notes</label><input type="radio" class="opt opt1" name="order" id="order1"><label for="order1">Structured cases</label><div class="panel panel0"><div class="barline"><span>Reason, then retrieve</span><b>18.67%</b><div class="track"><div style="width:18.67%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>14.67%</b><div class="track"><div style="width:14.67%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>Reason, then retrieve</span><b>41.54%</b><div class="track"><div style="width:41.54%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>42.13%</b><div class="track"><div style="width:42.13%"></div></div></div></div></fieldset>
+            <fieldset class="compare"><legend>Cases with the correct gene in the top 10</legend><input type="radio" class="opt opt0" name="order" id="order0" checked><label for="order0">702 CHOP notes</label><input type="radio" class="opt opt1" name="order" id="order1"><label for="order1">845 structured cases</label><div class="panel panel0"><div class="barline"><span>Reason, then retrieve</span><b>18.67%</b><div class="track"><div style="width:18.67%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>14.67%</b><div class="track"><div style="width:14.67%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>Reason, then retrieve</span><b>41.54%</b><div class="track"><div style="width:41.54%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>42.13%</b><div class="track"><div style="width:42.13%"></div></div></div></div></fieldset>
             <div class="project-text">
-              <p>I built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. Across five strategies, the order of operations mattered. Reasoning first worked better on 702 noisy CHOP notes. Retrieving first had a slight edge on 845 notes generated from structured records.</p>
+              <p>I built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. With DeepSeek-R1-Distill-Llama-70B, reasoning before retrieval worked better on CHOP notes. Searching first had a slight edge on notes generated from structured records.</p>
               <div class="links"><a href="https://doi.org/10.1002/mdb2.70033">Paper ↗</a><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">GitHub ↗</a></div>
-              <details class="study-details cot-exhibit"><summary>Compare gene rankings</summary><figure>
-                  <figcaption><strong>How often was the correct gene in the top 10?</strong>DeepSeek-R1-Distill-Llama-70B on notes derived from Phenopackets, structured records of rare disease cases.</figcaption>
-                  <div class="barline"><span>Direct answer</span><b>11.72%</b><div class="track"><div style="width:11.72%"></div></div></div>
-                  <div class="barline"><span>Reasoning alone</span><b>41.18%</b><div class="track"><div style="width:41.18%"></div></div></div>
-                  <div class="barline"><span>Retrieve, then reason</span><b>42.13%</b><div class="track"><div style="width:42.13%"></div></div></div>
-                  <div class="barline"><span>Reason, then retrieve</span><b>41.54%</b><div class="track"><div style="width:41.54%"></div></div></div>
-                  <small>Selected comparisons from Fig. 2, Wang et al. (2026)</small>
-                </figure></details><details><summary>Retrieval workflows</summary><figure class="paper-plate">
+              <details class="study-details cot-exhibit">
+                <summary>Compare all five strategies</summary>
+                <table>
+                  <caption>Top-10 gene accuracy with DeepSeek-R1-Distill-Llama-70B</caption>
+                  <thead><tr><th scope="col">Strategy</th><th scope="col">CHOP</th><th scope="col">Structured</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Direct answer</th><td>5.98%</td><td>11.72%</td></tr>
+                    <tr><th scope="row">Reasoning only</th><td>12.05%</td><td>41.18%</td></tr>
+                    <tr><th scope="row">Retrieval only</th><td>9.93%</td><td>40.95%</td></tr>
+                    <tr><th scope="row">Reason, then retrieve</th><td><strong>18.67%</strong></td><td>41.54%</td></tr>
+                    <tr><th scope="row">Retrieve, then reason</th><td>14.67%</td><td><strong>42.13%</strong></td></tr>
+                  </tbody>
+                </table>
+                <p>Each column compares methods on the same cases. The cohorts differ, so the gap between columns cannot be attributed to note format alone. <a href="https://arxiv.org/pdf/2503.12286#page=40">Wang et al., Table S2 ↗</a></p>
+              </details>
+              <details><summary>Retrieval workflows</summary><figure class="paper-plate">
                   <a href="assets/cot-rag-workflows.webp" aria-label="Enlarge the four workflow diagrams from Figure 1"><img loading="lazy" width="2000" height="1143" src="assets/cot-rag-workflows.webp" alt="Four workflows compare reasoning alone, retrieval alone, and two ways to combine them. Retrieval can use the raw note or the clinical features identified by the model."/></a>
                   <figcaption>Four ways to combine retrieval and reasoning. <a href="assets/cot-rag-workflows.webp">Enlarge Figure 1</a> · <a href="https://arxiv.org/pdf/2503.12286v2#page=26">Wang et al.</a></figcaption>
                 </figure></details>
@@ -134,13 +142,13 @@
           <article class="study" id="phenogpt" data-area="ai">
             <div class="project-copy"><p class="eyebrow">Clinical language models &nbsp; / &nbsp; CHOP</p><h3>PhenoGPT and PhenoBCBERT</h3></div>
             <figure class="research-art pheno-sample">
-              <figcaption>Example note · illustrative</figcaption>
+              <figcaption>Illustrative clinical note</figcaption>
               <blockquote>“The infant had a <mark>small head</mark> and <mark>widely spaced eyes</mark>.”</blockquote>
-              <div><span>Microcephaly</span><a href="https://hpo.jax.org/browse/term/HP:0000252">HP:0000252</a></div>
-              <div><span>Hypertelorism</span><a href="https://hpo.jax.org/browse/term/HP:0000316">HP:0000316</a></div>
+              <div><span>Microcephaly</span><a href="https://monarchinitiative.org/HP:0000252">HP:0000252</a></div>
+              <div><span>Hypertelorism</span><a href="https://monarchinitiative.org/HP:0000316">HP:0000316</a></div>
             </figure>
             <div class="project-text">
-              <p>We compared generative extraction with token labeling to match clinical language to Human Phenotype Ontology terms. On BiolarkGSC+, PhenoGPT with GPT-J scored <strong>0.832 F1</strong> versus 0.779 for PhenoBCBERT.</p>
+              <p>PhenoBCBERT labels phrases in a note. PhenoGPT generates a list of findings. We compared how well each matched Human Phenotype Ontology terms. On the BiolarkGSC+ validation set, PhenoGPT with GPT-J scored <strong>0.832 F1</strong> versus 0.779 for PhenoBCBERT.</p>
               <div class="links"><a href="https://doi.org/10.1016/j.patter.2023.100887">Paper ↗</a><a href="https://github.com/WGLab/PhenoGPT">GitHub ↗</a></div>
               <details><summary>Training diagram</summary><figure class="paper-plate"><a href="assets/phenogpt-training.webp" aria-label="Enlarge the figure"><img src="assets/phenogpt-training.webp" width="1500" height="488" loading="lazy" alt="Published diagram showing GPT pretraining followed by supervised fine-tuning to generate phenotype mentions and ontology identifiers."/></a><figcaption>How GPT learns to turn a sentence into a phenotype mention and its identifier. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10801236/#fig2">Yang et al., Fig. 2C</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure></details>
             </div>
@@ -149,17 +157,17 @@
         <div class="ai-row">
           <article class="short-project" id="raredai" data-area="ai">
             <h3>RareDAI</h3>
-            <p>Our study used self-distillation to explain genetic test recommendations. On 766 external cases, accuracy was 61% versus 56% for the base Llama model.</p>
+            <p>We used self-distillation to train Llama 3.1-8B to recommend genetic tests and explain its choices. On 766 external cases, accuracy reached 61%, versus 56% for the base model.</p>
             <div class="links"><a href="https://doi.org/10.1038/s41746-026-02733-z">Paper ↗</a><a href="https://github.com/WGLab/RareDAI">GitHub ↗</a></div>
           </article>
           <article class="short-project" id="reversal-curse" data-area="ai">
             <h3>The reversal curse</h3>
-            <p>We taught models synthetic facts and asked for the reverse relation. BERT recovered it more reliably than GPT-3 and Llama 3.</p>
+            <p>If a model learns a name and a description, can it recover the name from the description? BERT achieved about 99% accuracy on the reverse classification task. GPT-3 and Llama 3 struggled to generate the names.</p>
             <div class="links"><a href="https://doi.org/10.1016/j.patter.2024.101030">Paper ↗</a><a href="https://github.com/WGLab/Reversal_Curse">GitHub ↗</a></div>
           </article>
           <article class="short-project" id="integer-classes" data-area="ai">
             <h3>Integer classification</h3>
-            <p>For remainders modulo three, adding cosine terms to a sine-only regression raised accuracy from 32.06% to 100%. We compared this with neural networks.</p>
+            <p>We compared neural networks with Fourier regression on modular arithmetic. For remainders modulo three, adding cosine terms to a sine-only regression raised accuracy from 32.06% to 100%.</p>
             <div class="links"><a href="https://doi.org/10.1016/j.patter.2023.100860">Paper ↗</a><a href="https://github.com/WGLab/Integer_divsibility">GitHub ↗</a></div>
           </article>
         </div>
@@ -167,8 +175,8 @@
             <div class="spread-intro">
               <p class="eyebrow">Probability &nbsp; / &nbsp; PhD dissertation at Penn</p>
               <h3>Random conformal geometry</h3>
-              <p>What happens when the two ends of a random curve meet on the boundary of a disk? When the curve encloses a marked point, it forms a bubble rooted at the boundary.</p>
-              <p>In my dissertation I identified the quantum surfaces inside and outside a Schramm–Loewner evolution (SLE) bubble. I showed how to recover the interface by matching the inner disk’s perimeter to an arc of the same quantum length on the outside surface.</p>
+              <p>A random loop touches the boundary of a disk and surrounds a marked point. What kind of surface lies on either side?</p>
+              <p>In my dissertation, I studied this question for a Schramm–Loewner evolution (SLE) bubble on a Liouville quantum gravity surface. I identified the interior as a marked quantum disk and showed how to recover the loop by matching its perimeter to an arc of equal quantum length on the exterior.</p>
               <div class="links"><a href="https://arxiv.org/abs/2612.21438">Dissertation ↗</a><a href="https://arxiv.org/abs/2302.13992">SLE paper ↗</a></div>
               <figure class="welding">
                 <svg viewBox="0 0 408 167" role="img" aria-label="The orange boundary of a disk matches an arc of the exterior surface. Welding them creates a loop rooted at the bottom edge.">
@@ -201,7 +209,7 @@
           <figcaption>128 steps from the same starting point, with four equally likely directions at every step.</figcaption>
         </figure></details>
             </div>
-            <div class="surface-panel">
+            <div class="surface-panel" id="quantum-surface">
               <div class="exhibit-head"><h4>Mating of trees</h4><button type="button" class="new-map">↻ New sample</button></div>
               <p class="surface-meta">Liouville quantum gravity (LQG) &nbsp; · &nbsp; γ = √2</p>
               <div class="mesh-stage">
@@ -223,12 +231,12 @@
                 </svg>
                 <span>Left</span><span>Right</span>
               </div>
-              <p class="surface-explain">Two independent Brownian excursions encode a finite map approximating a quantum sphere. Change the cell count to compare resolutions of the same sample. The 3D layout is illustrative.</p>
+              <p class="surface-explain">Two independent Brownian excursions encode a discrete approximation to a quantum sphere. Change the cell count to compare the same sample at three resolutions. Color shows graph distance from the first cell. The 3D layout is illustrative.</p>
               <details><summary>How the surface is sampled</summary>
-                <p>This example uses a related construction from the mating-of-trees literature. The sphere shown here is separate from the boundary bubble in my thesis.</p>
+                <p>My thesis concerns a bubble rooted at a boundary. This related example uses a sphere, which has no boundary.</p>
                 <p>At γ = √2 the two coordinates are independent. I sample each excursion as the length of a three-dimensional Brownian bridge. I also sample the minimum between grid points, conditional on the endpoints and on staying positive.</p>
                 <p>Divide time into equal cells. On each side, join two cells if both minima lie below every intervening minimum. Joining the two triangulations gives a mated continuum random tree (mated-CRT) map.</p>
-                <p>Color shows the shortest path distance from the first cell, measured in edges. Parallel edges appear as one segment. I use graph distances and spring forces to arrange the vertices in 3D. The folds, heights and viewing angles are illustrative. The layout can overlap and does not reproduce the intrinsic LQG metric.</p>
+                <p>Graph distance counts edges along a shortest path. Parallel edges appear as one segment. I use graph distances and spring forces to arrange the vertices in 3D. The folds, heights and viewing angles are illustrative. The layout can overlap and does not reproduce the intrinsic LQG metric.</p>
                 <div class="links"><a href="https://arxiv.org/pdf/1910.04713#page=44">Gwynne, Holden &amp; Sun, §5.2 ↗</a><a href="https://arxiv.org/pdf/1705.11161#page=19">Gwynne, Miller &amp; Sheffield, §2.4 ↗</a></div>
               </details>
               <span class="sr-message" id="surface-status" role="status"></span>
@@ -239,16 +247,16 @@
             <div class="spread-intro">
               <p class="eyebrow">Econometrics &nbsp; / &nbsp; Mina Analytics</p>
               <h3>Pricing green certification</h3>
-              <p>How much more rent could an office earn with LEED or Energy Star certification? I turned broker descriptions into measures of amenities and fit hedonic regressions to more than 36,000 building-years of lease data.</p>
-              <p>Charles Calomiris and I modeled how premiums vary with building and location. In the November 2025 working paper, the average estimated LEED premium was <strong>8.3% in California</strong> and <strong>3.9% in Florida</strong> after bounding individual estimates between 0% and 12%.</p>
+              <p>How much of the rent gap between certified and uncertified offices reflects the buildings themselves? At Mina Analytics, I extracted amenities from broker listings and fit hedonic regressions to more than 36,000 building-years of lease data.</p>
+              <p>Charles W. Calomiris and I let the certification premium vary with the property and its location. In our November 2025 paper, the estimated LEED premium averaged <strong>8.3% in California</strong> and <strong>3.9% in Florida</strong> after limiting each estimate to 0–12%.</p>
               <div class="links"><a href="mina.html">Case study →</a><a href="publications.html#green-alpha">Paper details →</a></div>
               <div class="public-reports">
                 <h4>Public reports</h4>
                 <a href="assets/mina/green-buildings-fl-ca.pdf">Green buildings in Florida and California<span>PDF ↗</span></a>
-                <a href="assets/mina/garage-parking-fl-ca.pdf">What garage parking adds to rent<span>PDF ↗</span></a>
+                <a href="assets/mina/garage-parking-fl-ca.pdf">Garage parking and office rents<span>PDF ↗</span></a>
                 <a href="assets/mina/mina-primer-july-2025.pdf">Real Estate Model primer<span>PDF ↗</span></a>
               </div>
-              <details><summary>Compare pricing models</summary><fieldset class="compare"><legend>Estimated LEED premium, by specification</legend><input class="opt opt0" id="premium0" name="premium" type="radio" checked><label for="premium0">With interactions</label><input class="opt opt1" id="premium1" name="premium" type="radio"><label for="premium1">Single coefficient</label><div class="panel panel0"><div class="barline"><span>California</span><b>8.3%</b><div class="track"><div style="width:69.17%"></div></div></div><div class="barline"><span>Florida</span><b>3.9%</b><div class="track"><div style="width:32.50%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>California</span><b>6.1%</b><div class="track"><div style="width:50.83%"></div></div></div><div class="barline"><span>Florida</span><b>5.9%</b><div class="track"><div style="width:49.17%"></div></div></div></div></fieldset><p>Calomiris and Wu, November 2025, Table 4. The model with interactions also limits each estimate to 0–12% before averaging.</p></details>
+              <details><summary>Compare pricing models</summary><fieldset class="compare"><legend>Estimated LEED premium, by specification</legend><input class="opt opt0" id="premium0" name="premium" type="radio" checked><label for="premium0">With interactions</label><input class="opt opt1" id="premium1" name="premium" type="radio"><label for="premium1">Single coefficient</label><div class="panel panel0"><div class="barline"><span>California</span><b>8.3%</b><div class="track"><div style="width:69.17%"></div></div></div><div class="barline"><span>Florida</span><b>3.9%</b><div class="track"><div style="width:32.50%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>California</span><b>6.1%</b><div class="track"><div style="width:50.83%"></div></div></div><div class="barline"><span>Florida</span><b>5.9%</b><div class="track"><div style="width:49.17%"></div></div></div></div></fieldset><p>The estimates differ in two ways. The first model allows the premium to vary by property and limits each estimate to 0–12% before averaging. The second fits one coefficient per state. <a href="mina.html#model">Calomiris and Wu, Table 4 →</a></p></details>
             </div>
             <figure class="atlas">
               <div class="exhibit-head"><h4>Estimated rent premium by ZIP code</h4></div>
@@ -267,7 +275,7 @@
                 <span style="--band:#59b5e8">4–6%</span><span style="--band:#007ac8">6–8%</span>
                 <span style="--band:#00439c">8–10%</span><span style="--band:#001048">&gt;10%</span>
               </div>
-              <figcaption>Gray marks ZIP codes outside the sample. These public reports use different samples and estimates from the November 2025 paper.</figcaption>
+              <figcaption>Gray marks ZIP codes outside the sample. The maps show estimates from earlier public reports. The state averages come from the November 2025 paper.</figcaption>
               <div class="links"><a class="map-report" href="assets/mina/green-buildings-fl-ca.pdf#page=5">Map source ↗</a><a class="map-open" href="assets/mina/california-leed.webp" data-tour="Estimated premium by ZIP code">Full map</a></div>
               <span class="sr-message" role="status"></span>
             </figure>
@@ -282,11 +290,11 @@
             <figure class="cohorts">
               <figcaption>Wisconsin high school class of 1957</figcaption>
               <div><strong>Football players</strong><svg viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C45 50 30 20 80 20 M0 50C45 50 30 80 80 80" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Non-contact athletes</span><span>Non-athletes</span></div>
-              <p>Word recall and fluency at ages 65 and 72</p>
+              <p>Delayed word recall and letter fluency at ages 65 and 72</p>
             </figure>
-            <div class="project-text"><p>Does high school football participation predict later cognitive decline? We developed a three-sided test for differences in either direction and for equivalence. Using two comparison groups lets us examine sensitivity to hidden bias while controlling the familywise error rate.</p>
+            <div class="project-text"><p>I studied whether former high school football players scored differently on cognitive tests decades later. Our three-sided test distinguishes higher scores, lower scores and differences small enough to count as equivalent. Under limited unmeasured confounding, we found no meaningful difference.</p>
             <div class="links"><a href="publications.html#three-sided-testing">Study record →</a><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/files.cfm?id=327c73068f4a">JSM slides ↗</a></div>
-            <details><summary>Why two groups?</summary><p>Comparing players with other athletes accounts for some differences in who plays sports. Comparing them with non-athletes asks a broader question. Neither comparison by itself rules out unmeasured differences. Iris Horng presented our joint work at JSM 2026.</p></details></div>
+            <details><summary>Why two groups?</summary><p>The first comparison asks how players fared relative to other athletes. The second compares players with non-athletes. We combined both tests while controlling the familywise error rate and examined how much hidden bias could change the conclusion. Iris Horng presented our joint work at JSM 2026.</p></details></div>
           </article>
           <article class="project" id="investment-engine" data-area="economics">
             <div class="project-copy">
@@ -327,7 +335,7 @@
               <p class="eyebrow">Model validation</p>
               <h3>Research backtests</h3>
             </div>
-            <div class="project-text"><p>I built a point-in-time backtesting framework and tested a weekly reversal strategy. On a seeded synthetic panel, its annualized return went from +7.16% to −5.26% after modeled A-share trading costs. I rejected the strategy.</p>
+            <div class="project-text"><p>I built a point-in-time backtesting framework and tested a weekly reversal strategy. On simulated data, the strategy returned 7.16% a year before costs and lost 5.26% after accounting for A-share trading costs. I rejected it.</p>
             <div class="links"><a href="https://github.com/DWuuuuuu/quant-research-harness#3-short-horizon-reversal-rejected">Backtest and code ↗</a></div>
             </div>
           </article>
@@ -336,7 +344,7 @@
               <p class="eyebrow">Applied AI for creators</p>
               <h3>Fieldangle</h3><img class="fa-wordmark" src="assets/fieldangle/wordmark.svg" alt="" loading="lazy">
             </div>
-            <div class="project-text"><p>I built a creative studio that turns a website, post or recording into alternative openings. Creators can compare the options, edit the chosen draft and track how it performed.</p>
+            <div class="project-text"><p>I built Fieldangle so creators can compare several openings for the same campaign. The walkthrough follows a hiking guide from the original web page through drafting, editing and review.</p>
             <figure class="fa-demo">
               <a class="fa-frame" href="assets/fieldangle/fa-source.png" data-tour="Fieldangle · Source" aria-label="Enlarge Fieldangle screenshot">
                 <img src="assets/fieldangle/fa-source.png" loading="lazy" width="715" height="409" alt="Fieldangle shows the Ridge Journal sample website and original text.">
@@ -351,7 +359,7 @@
                 <button type="button" class="play-field" aria-pressed="false">Play tour</button>
               </figcaption>
             </figure>
-            <p class="field-foot">For video, I use changes in frames and audio levels to suggest clips. Creators can check each caption against the recording at the corresponding timestamp.</p>
+            <p class="field-foot">The video editor detects changes in frames and audio levels to suggest clips. Creators can check each caption against the original recording at the corresponding timestamp.</p>
             <div class="links"><a href="https://fieldangle.app/">Visit Fieldangle ↗</a><a href="https://fieldangle.app/#workflow">Try the demo ↗</a></div>
             <details><summary>How a clip is selected</summary><p>For example, a pause followed by a change in the frame can mark a new segment. The editor proposes time ranges, and the creator can move either boundary while checking the original recording.</p></details></div>
           </article>

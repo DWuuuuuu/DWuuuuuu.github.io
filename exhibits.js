@@ -144,7 +144,7 @@
       x*=zoom/old;y*=zoom/old;preset=zoom===1?0:-1;
       apply();status.textContent='Zoom '+zoom.toFixed(1)+'×';
     }
-    map.addEventListener('load',()=>focus(Math.max(0,preset)));
+    map.addEventListener('load',()=>preset>=0 ? focus(preset) : apply());
     options.forEach(b=>b.addEventListener('click',()=>select(b.dataset.region)));
     box.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>adjust(+b.dataset.zoom)));
     box.addEventListener('pointerdown',e=>{

@@ -1,17 +1,22 @@
 // The index and all citations remain available without JavaScript.
 const search = document.querySelector('#search');
 const statusLine = document.querySelector('#result-count');
+// Make CoT-RAG and CoT RAG, or chain-of-thought and chain of thought, equivalent.
+function normalize(text) {
+  return text.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+    .replace(/[-_\u2010-\u2015]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
 const groups = Array.from(document.querySelectorAll('.pubgroup'), group => {
   const records = Array.from(group.querySelectorAll('.citation'), item => {
     const urls = Array.from(item.querySelectorAll('a'), a => a.href);
-    const content = [group.querySelector('h2').textContent, item.textContent,
-      item.dataset.keywords, ...urls].join(' ').toLowerCase().replace(/\s+/g, ' ');
+    const content = normalize([group.querySelector('h2').textContent, item.textContent,
+      item.dataset.keywords, ...urls].join(' '));
     return {item, content};
   });
   return {group, records, jump:document.querySelector('.catalog a[href="#' + group.id + '"]')};
 });
 function filter() {
-  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  const terms = normalize(search.value).split(' ');
   let total = 0;
   for (const {group, records, jump} of groups) {
     let count = 0;
@@ -28,7 +33,7 @@ function filter() {
 }
 function revealRecord() {
   const record = document.getElementById(location.hash.slice(1));
-  if (record?.hidden) {
+  if (record && (record.hidden || record.closest('.pubgroup')?.hidden)) {
     search.value = '';
     filter();
     record.scrollIntoView();

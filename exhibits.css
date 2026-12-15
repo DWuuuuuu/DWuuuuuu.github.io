@@ -167,3 +167,24 @@
  .research-art text { font-size:17px }
  .study .project-copy h3 { font-size:1.72rem }
 }
+
+/* Give the method comparison its own aligned columns at every breakpoint. */
+.cot-exhibit table { width:100%; border-collapse:collapse; font-size:.91rem; line-height:1.35; font-variant-numeric:tabular-nums }
+.cot-exhibit caption,.cot-exhibit th { text-align:left; font-weight:550 }
+.cot-exhibit caption { padding:.85rem 0 .45rem; overflow-wrap:anywhere }
+.cot-exhibit :is(th,td) { padding:.55rem .3rem; border-bottom:1px solid var(--rule) }
+.cot-exhibit th:first-child { padding-left:0 }
+.cot-exhibit :is(th:not(:first-child),td) { text-align:right; white-space:nowrap }
+.cot-exhibit :is(th,td):last-child { padding-right:0 }
+.cot-exhibit td strong { color:var(--link) }
+.cot-exhibit p,.study details fieldset+p { margin-top:.75rem; color:var(--muted); font-size:.92rem }
+@media(max-width:480px){
+  #filters > button { font-size:.87rem }
+  #filters > button span { display:none }
+  #filters { gap:.18rem .95rem }
+  .cot-exhibit table { font-size:.86rem }
+}
+@media(max-width:370px){
+  #filters { gap:.16rem .65rem }
+  #filters > button { font-size:.82rem }
+}

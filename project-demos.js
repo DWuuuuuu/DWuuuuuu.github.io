@@ -111,8 +111,8 @@ function initSimulation() {
       add('circle', { cx: x(i), cy: y(curves[curves.length - 1][i]), r: 4.2, class: 'endpoint' });
     }
     controls.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.bridge === mode)));
-    note.textContent = walk ? '24 simple walks, each with '+count.toLocaleString('en-US')+' steps of ±1/'+Math.sqrt(count)+'. As the steps get finer, their distribution approaches Brownian motion.' :
-      mode===1 ? '24 simulated paths, conditioned to return to zero.' : '24 Brownian paths with no constraint on where they end.';
+    note.textContent = walk ? '24 simple random walks, each with '+count.toLocaleString('en-US')+' steps of ±1/'+Math.sqrt(count)+'. As the steps get finer, their distribution approaches Brownian motion.' :
+      mode===1 ? '24 Brownian bridges start and end at zero.' : 'The same 24 paths before conditioning. Each starts at zero and ends freely.';
     document.querySelector('#sim-title').textContent=walk?'Rescaled simple random walks':mode===1?'Brownian bridges':'Brownian motion';
     document.querySelector('#sim-desc').textContent=note.textContent;
   }
@@ -158,10 +158,16 @@ function followProject() {
     return;
   }
   const target = document.getElementById(old[id] || id);
-  if (!target || !target.matches('[data-area]')) return;
-  if (target.hidden) selectArea('all');
+  if (!target) return;
+  const article = target.closest('[data-area]');
+  if (!article) return;
+  if (article.hidden) selectArea('all');
   target.scrollIntoView();
 }
+// A repeated jump to the same fragment must reveal a filtered-out project too.
+document.querySelector('.intro a[href="#quantum-surface"]').addEventListener('click', () => {
+  if (document.querySelector('#random-geometry').hidden) selectArea('all');
+});
 window.addEventListener('hashchange', followProject);
 followProject();
 

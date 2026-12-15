@@ -48,20 +48,20 @@ p strong{color:#183d34}
   <header>Jeremy D. Wu, PhD<nav><a href="https://dwuuuuuu.github.io/">Website</a><a href="https://github.com/DWuuuuuu">GitHub</a><a href="https://dwuuuuuu.github.io/publications.html">Publications</a></nav></header>
   <section>
     <h1>Modeling under <em>uncertainty</em></h1>
-    <p>I’m a mathematician and applied researcher. I study how much we can learn from another source of evidence, whether it’s a clinical note, a property description or a second control group.</p>
+    <p>I’m a mathematician working across clinical AI, econometrics and probability. I study what new evidence adds to a prediction and how to choose a fair comparison.</p>
   </section>
   <section>
     <p class="kicker">Clinical AI &nbsp; / &nbsp; Children’s Hospital of Philadelphia</p>
     <div class="row"><h2>Ranking rare diagnoses</h2><nav><a href="https://arxiv.org/abs/2312.15320">Paper</a><a href="https://github.com/WGLab/GestaltMML">Code</a></nav></div>
-    <p>I built <strong>GestaltMML</strong>, a vision-language transformer that ranks 528 rare disorders. A shared encoder learns relationships between patches of facial images, demographic information and clinical findings. I compared the model with an image-only ensemble on two test splits.</p>
+    <p>I built <strong>GestaltMML</strong>, a transformer that combines facial images, clinical notes and demographics to rank 528 rare disorders. How often did it rank the correct diagnosis first? I compared it with an image-only ensemble, grouping disorders by the number of patients in the GestaltMatcher Database.</p>
   </section>
   <div class="plot">
-    <figure><figcaption>Frequent disorders</figcaption>
+    <figure><figcaption>More than 6 patients per disorder</figcaption>
       <div class="bar">GestaltMML<b>50.14%</b><div><i style="width:50.14%"></i></div></div>
       <div class="bar">Image-only ensemble<b>43.02%</b><div><i style="width:43.02%"></i></div></div>
       <small>Top-1 accuracy gain of 7.12 percentage points.</small>
     </figure>
-    <figure><figcaption>Rare disorders</figcaption>
+    <figure><figcaption>6 or fewer patients per disorder</figcaption>
       <div class="bar">GestaltMML<b>24.14%</b><div><i style="width:24.14%"></i></div></div>
       <div class="bar">Image-only ensemble<b>19.77%</b><div><i style="width:19.77%"></i></div></div>
       <small>Top-1 accuracy gain of 4.37 percentage points.</small>
@@ -69,14 +69,14 @@ p strong{color:#183d34}
   </div>
   <section class="rule">
     <p class="kicker">Econometrics &nbsp; / &nbsp; Mina Analytics</p>
-    <div class="row"><h2>Estimating the green premium</h2><nav><a href="https://dwuuuuuu.github.io/mina.html">Case study</a><a href="https://dwuuuuuu.github.io/#green-alpha">ZIP maps</a><a href="https://dwuuuuuu.github.io/publications.html#green-alpha">Paper</a></nav></div>
-    <p>New offices often rent for more and are more likely to hold a green certification. To account for differences between properties, I extracted amenities with GPT-4o and used topic modeling to quantify features described in broker listings.</p>
-    <p>Charles Calomiris and I fit hedonic models to <strong>36,000+ building-year observations</strong>. We used repeated cross-validation to select interactions between certification, building and location attributes. After bounding estimates at 0–12%, the average LEED premium was 8.3% in California and 3.9% in Florida. These estimates describe associations in observational data.</p>
+    <div class="row"><h2>Estimating the green premium</h2><nav><a href="https://dwuuuuuu.github.io/mina.html">Case study</a><a href="https://dwuuuuuu.github.io/#green-alpha">ZIP maps</a><a href="https://dwuuuuuu.github.io/publications.html#green-alpha">Paper details</a></nav></div>
+    <p>Newer offices often rent for more and are more likely to hold a green certification. To account for amenities missing from property records, I used GPT-4o and topic modeling to extract features from broker listings.</p>
+    <p>Charles W. Calomiris and I fit hedonic regressions to <strong>36,000+ building-years</strong> of lease data. We used cross-validation to select interactions between certification and property features. After limiting estimates to 0–12%, the mean LEED premium was 8.3% in California and 3.9% in Florida. These estimates measure associations in observational data.</p>
   </section>
   <section class="rule">
     <p class="kicker">Causal inference &nbsp; / &nbsp; Observational studies</p>
     <div class="row"><h2>Choosing the control group</h2><nav><a href="https://dwuuuuuu.github.io/publications.html#three-sided-testing">Study and slides</a></nav></div>
-    <p>My collaborators and I compared later-life cognition in former high school football players with two groups, non-contact athletes and non-athletes. Our three-sided test assesses whether a difference is positive, negative or small enough to count as equivalent while controlling the familywise error rate.</p>
+    <p>We compared former high school football players with non-contact athletes and non-athletes. Our three-sided test evaluates whether cognitive scores decades later were higher, lower or close enough to count as equivalent. Assuming limited unmeasured confounding, we found no meaningful difference.</p>
   </section>
   <footer><a href="mailto:jeremywu12345@gmail.com">jeremywu12345@gmail.com</a><span>Selected research &nbsp; / &nbsp; 1 of 2</span></footer>
 </main>
@@ -84,20 +84,20 @@ p strong{color:#183d34}
   <header>Jeremy D. Wu, PhD<nav><a href="https://dwuuuuuu.github.io/">Website</a><a href="https://github.com/DWuuuuuu">GitHub</a><a href="https://dwuuuuuu.github.io/publications.html">Publications</a></nav></header>
   <section>
     <h1>Methods <em>and software</em></h1>
-    <p>My training in probability at Penn and statistics at Wharton shapes how I design evaluations. I start by specifying what information the model can see and what comparison would change my conclusion.</p>
+    <p>I trained in probability at Penn and statistics at Wharton. I test which inputs help a model and whether the improvement holds when the data change.</p>
   </section>
   <section>
     <p class="kicker">Machine learning &nbsp; / &nbsp; Retrieval and post-training</p>
     <div class="row"><h2>Clinical language models</h2><nav><a href="https://dwuuuuuu.github.io/publications.html#ai">Papers and code</a></nav></div>
-    <p><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">CoT-RAG</a> &nbsp; I compared five gene-ranking pipelines using PubMedBERT, FAISS and ColBERTv2. Reasoning first worked better on 702 clinical notes. Retrieval first had a slight edge on 845 structured cases.</p>
-    <p><a href="https://github.com/WGLab/MINT-LLM">MINT-LLM</a> &nbsp; We trained a text-only Llama 3.2-3B model on GestaltMML’s rankings with odds ratio preference optimization. Top-10 accuracy reached 52.99%, versus 37.53% with supervised fine-tuning.</p>
-    <p><a href="https://github.com/WGLab/PhenoGPT">PhenoGPT</a> &nbsp; We compared generative extraction with token labeling for identifying clinical findings. On BiolarkGSC+, PhenoGPT with GPT-J reached 0.832 F1 versus 0.779 for PhenoBCBERT.</p>
-    <p>Related studies include genetic test recommendations with <a href="https://doi.org/10.1038/s41746-026-02733-z">RareDAI</a>, <a href="https://doi.org/10.1016/j.patter.2024.101030">reversing learned facts</a> and <a href="https://doi.org/10.1016/j.patter.2023.100860">integer classification</a>.</p>
+    <p><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">CoT-RAG</a> &nbsp; I built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. Reasoning before retrieval improved top-10 gene accuracy on 702 CHOP notes (18.67% vs. 14.67%). Retrieval first had a slight edge on 845 notes from structured records (42.13% vs. 41.54%).</p>
+    <p><a href="https://github.com/WGLab/MINT-LLM">MINT-LLM</a> &nbsp; We used odds ratio preference optimization to train Llama 3.2-3B-Instruct on GestaltMML’s rankings. With text alone, mean top-10 accuracy reached 52.99% on 386 cases, versus 37.53% with supervised fine-tuning.</p>
+    <p><a href="https://github.com/WGLab/PhenoGPT">PhenoGPT</a> &nbsp; We compared two ways to extract clinical findings. On the BiolarkGSC+ validation set, PhenoGPT with GPT-J scored 0.832 F1 versus 0.779 for PhenoBCBERT, a token classifier.</p>
+    <p>I also studied genetic test selection with <a href="https://doi.org/10.1038/s41746-026-02733-z">RareDAI</a>, <a href="https://doi.org/10.1016/j.patter.2024.101030">the reversal curse</a> and <a href="https://doi.org/10.1016/j.patter.2023.100860">integer classification</a>.</p>
   </section>
   <section class="rule">
     <p class="kicker">Probability &nbsp; / &nbsp; Mathematical foundations</p>
     <div class="row"><h2>Random conformal geometry</h2><nav><a href="https://arxiv.org/abs/2612.21438">Dissertation</a><a href="https://arxiv.org/abs/2302.13992">SLE paper</a></nav></div>
-    <p>In my dissertation I identified the quantum surfaces on either side of a Schramm–Loewner evolution bubble. Matching their quantum boundary lengths recovers the interface. My <a href="https://dwuuuuuu.github.io/#random-geometry">interactive 3D map</a> illustrates a related construction called mating of trees.</p>
+    <p>In my dissertation I identified the quantum surfaces on either side of a Schramm–Loewner evolution bubble. Matching the inner disk’s perimeter to an arc of equal quantum length on the exterior recovers the loop. My <a href="https://dwuuuuuu.github.io/#quantum-surface">interactive 3D map</a> illustrates a related construction called mating of trees.</p>
   </section>
   <section class="rule">
     <p class="kicker">Research engineering &nbsp; / &nbsp; Products</p>

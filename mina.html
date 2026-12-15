@@ -7,7 +7,7 @@
     <meta name="description" content="A property-level hedonic model of office lease premiums for LEED and Energy Star certification at Mina Analytics.">
     <link rel="canonical" href="https://dwuuuuuu.github.io/mina.html">
     <link href="favicon.svg" rel="icon">
-    <link href="styles.css?v=20261215" rel="stylesheet">
+    <link href="styles.css?v=20261215-7" rel="stylesheet">
   </head>
   <body class="page-mina">
     <a class="skip" href="#main">Skip to content</a>
@@ -25,22 +25,30 @@
       <div class="pagehead">
         <a href="index.html#green-alpha">← Selected work</a>
         <h1>Green alpha in <em>office rents</em></h1>
-        <p>How much more rent could an office earn with LEED or Energy Star certification? At Mina Analytics, we estimated the premium for individual buildings in California and Florida.</p>
+        <p>What would LEED certification mean for two offices in the same Los Angeles ZIP code? Our model projected about <strong>$780,000 in additional annual rent</strong> for one and <strong>$0</strong> for the other.</p>
       </div>
       <section class="mina-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <div><p>As Head of Quantitative Research, I co-authored the model with Chief Economist Charles W. Calomiris. I turned property descriptions into model inputs and designed the econometric comparison. Moses Rahnama led the research program and built the underlying data pipeline.</p>
-        <p>Broker descriptions contain information that standard property records miss. I used GPT-4o to turn mentions of features such as rooftop decks into indicators, checked the results against hand-coded text, and used latent Dirichlet allocation to capture descriptions of finishes and accessibility.</p></div>
+        <div><p>As Head of Quantitative Research at Mina Analytics, I developed the Real Estate Model (REM) with Chief Economist Charles W. Calomiris. I designed the econometric comparison and turned listing descriptions into model inputs. Moses Rahnama led the research program and built the data pipeline.</p>
+        <p>I used GPT-4o to identify amenities such as rooftop decks and checked the results against hand-coded examples. I also used latent Dirichlet allocation to measure how much each listing discussed topics such as accessibility or interior finishes.</p></div>
       </section>
       <section class="mina-section" id="model" aria-labelledby="valuation">
         <h2 id="valuation">The pricing model</h2>
-        <div><p>In our November 2025 working paper, we fit separate hedonic regressions for California and Florida. Using more than 36,000 building-year observations, we estimated lease revenue per square foot from building and neighborhood attributes, then added certification and its interactions with those attributes.</p>
-        <p>We repeated forward selection on 100 random training samples and kept interaction terms that appeared in more than half. This allowed the estimated premium to vary with the property.</p>
-        <p>For LEED, the single-coefficient estimates were 6.1% in California and 5.9% in Florida. Averaging the property-level estimates after bounding them between 0% and 12% gave 8.3% and 3.9%, respectively. Both the specification and the bounds matter when comparing these results.</p>
-        <p><a href="publications.html#green-alpha">Calomiris and Wu, Table 4</a></p></div>
+        <div><p>Newer offices are more likely to be certified and often rent for more. To separate those associations, we fit a hedonic regression for each state. We modeled lease revenue per square foot using more than 36,000 building-years across California and Florida.</p>
+        <p>We estimated how certification premiums vary with building and neighborhood features. In each of 100 runs, we used a random 80% of the data to select interactions. We kept terms selected in more than 50 runs.</p>
+        <p>A model with one LEED coefficient per state estimated premiums of 6.1% in California and 5.9% in Florida. When we allowed the premium to vary by building and limited each estimate to 0–12%, the state averages were <strong>8.3%</strong> and <strong>3.9%</strong>, respectively.</p>
+        <p><a href="publications.html#green-alpha">November 2025 working paper, Table 4</a></p></div>
+      </section>
+      <section class="mina-section" aria-labelledby="interpretation">
+        <h2 id="interpretation">Two offices in Los Angeles</h2>
+        <div>
+          <p>Neither office held LEED certification. Once we accounted for their different building features, the two estimated premiums landed at opposite ends of the model’s range, 12% and 0%. The dollar estimates reflect those limits.</p>
+          <p>Owners can compare projected rent gains with certification costs. These estimates come from observational data. Unmeasured differences between buildings could still explain part of the premium.</p>
+          <p><a href="publications.html#green-alpha">November 2025 working paper, Figure 3 →</a></p>
+        </div>
       </section>
       <section class="mina-section" aria-labelledby="states">
-        <div><h2 id="states">July 2025 estimates</h2><p>Our July primer modeled the potential premium for uncertified buildings. These figures and the maps below predate the November working paper.</p></div>
+        <div><h2 id="states">July 2025 estimates</h2><p>Our earlier primer estimated potential premiums for uncertified offices. The figures here and the public maps below use different samples and assumptions from the November paper.</p></div>
         <div class="mina-exhibit">
           <fieldset>
             <legend>Certification</legend>
@@ -55,12 +63,12 @@
               <div class="barline"><span>Florida</span><b>5.48%</b><div class="track"><div style="width:36.53%"></div></div></div>
             </div>
           </fieldset>
-          <a href="assets/mina/mina-primer-july-2025.pdf#page=5">July 2025 primer, p. 5 ↗</a>
+          <a href="assets/mina/mina-primer-july-2025.pdf#page=5">July 2025 primer, PDF page 5 ↗</a>
         </div>
       </section>
       <section class="mina-maps" id="maps" aria-labelledby="map-heading">
         <h2 id="map-heading">Green certification by ZIP code</h2>
-        <p>These maps from Mina Analytics show how the estimated lease premium varies within each state. Blue ranges from less than 2% to more than 10%. Gray marks ZIP codes outside the sample. Select a map to inspect its original legend at full size.</p>
+        <p>Darker blue indicates a higher estimated premium. Gray marks ZIP codes outside the sample. Open a figure at full size or <a href="index.html#green-alpha">explore the interactive maps</a> to compare metro areas.</p>
         <div class="map-pair">
           <figure class="zip-map">
             <a href="assets/mina/california-leed.webp" aria-label="Open full-size map: California · LEED"><img src="assets/mina/california-leed.webp" width="1403" height="1643" alt="California ZIP codes shaded by estimated LEED lease premium. Some northern interior and southern coastal ZIP codes fall in the highest category; much of the state is outside the sample." loading="lazy"></a>
@@ -77,11 +85,6 @@
             <figcaption><strong>Florida · Energy Star</strong><a href="assets/mina/mina-primer-july-2025.pdf#page=7">Source PDF, page 7</a></figcaption>
           </figure>
         </details>
-      </section>
-      <section class="mina-section" aria-labelledby="interpretation">
-        <h2 id="interpretation">From a state average to a building</h2>
-        <div><p>The July primer illustrates why a state average can mislead an owner. For two properties in the same Los Angeles ZIP code, REM estimated LEED premiums of 13.1% and 7.0%. An owner could weigh the estimated revenue uplift against the cost of certification before commissioning a more detailed assessment.</p>
-        <p>Newer buildings are more likely to be certified and can already command higher rents. We estimated baseline revenue using building and location characteristics, then added certification and its interactions. Unmeasured differences can still affect these observational estimates.</p></div>
       </section>
       <section class="mina-section" aria-labelledby="reports">
         <h2 id="reports">Reports and methods</h2>

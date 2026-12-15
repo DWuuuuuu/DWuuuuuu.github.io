@@ -7,7 +7,7 @@
     <meta name="description" content="Try a conditional probability problem with two worked solutions from Epigram.">
     <link rel="canonical" href="https://dwuuuuuu.github.io/epigram.html">
     <link href="favicon.svg" rel="icon">
-    <link href="styles.css?v=20261215" rel="stylesheet">
+    <link href="styles.css?v=20261215-7" rel="stylesheet">
   </head>
   <body class="page-epigram">
     <a class="skip" href="#main">Skip to content</a>
@@ -31,14 +31,14 @@
       <article class="sample">
         <small>Problem 259 · Conditional probability</small>
         <h2>The painted cube</h2>
-        <p>A 3 × 3 × 3 cube is painted red on the outside and cut into 27 unit cubes. Choose one uniformly at random and roll it. The top face is red. What is the probability that you picked a corner cube?</p>
+        <p>A 3 × 3 × 3 cube is painted red on the outside and cut into 27 unit cubes. Choose one uniformly at random and roll it so that each face is equally likely to land on top. The top face is red. What is the probability that you picked a corner cube?</p>
         <details>
           <summary>Solution 1 · Count painted faces</summary>
-          <p>Each cube and each orientation is equally likely, so each of the 54 painted unit faces is equally likely to be on top given that the top is red. Eight corners contribute three painted faces apiece. The probability is <strong>24/54 = 4/9.</strong></p>
+          <p>The original cube has six faces, each containing nine painted squares. Given a red top, each of these 54 squares is equally likely. Eight corners contribute three painted faces apiece. The probability is <strong>24/54 = 4/9.</strong></p>
         </details>
         <details>
           <summary>Solution 2 · Condition on the observation</summary>
-          <p>A corner is chosen with probability 8/27 and shows red on top half the time. Across all cubes, 54 of 162 unit faces are painted, so a red top has probability 1/3. Bayes’ rule gives <strong>(8/27 × 1/2) ÷ (1/3) = 4/9.</strong></p>
+          <p>You pick a corner with probability 8/27. Three of its six faces are red, so a corner shows red on top half the time. Across all cubes, 54 of 162 unit faces are painted, so a red top has probability 1/3. Bayes’ rule gives <strong>(8/27 × 1/2) ÷ (1/3) = 4/9.</strong></p>
         </details>
       </article>
       <figure class="product">
