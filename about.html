@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About — Jeremy D. Wu</title>
-    <meta name="description" content="Jeremy D. Wu, mathematician and applied researcher in probability, machine learning and econometrics.">
+    <meta name="description" content="Jeremy D. Wu on using AI and quantitative modeling to help people make better decisions. Projects in clinical AI, real estate, causal inference and probability.">
     <link rel="canonical" href="https://dwuuuuuu.github.io/about.html">
     <link href="favicon.svg" rel="icon">
-    <link href="styles.css?v=20261215-7" rel="stylesheet">
+    <link href="styles.css?v=20261216-1" rel="stylesheet">
   </head>
   <body class="page-about">
     <a class="skip" href="#main">Skip to content</a>
@@ -25,23 +25,46 @@
       <div class="pagehead"><h1>About me</h1></div>
       <div class="about-layout">
         <article class="reading" id="path-title">
-          <p>I’m Jeremy Wu. I studied probability at the University of Pennsylvania and earned a master’s in statistics at Wharton. My <a href="https://arxiv.org/abs/2612.21438">PhD dissertation</a> asks how a random loop divides a surface and how to <a href="index.html#random-geometry">join the pieces again</a>.</p>
-          <p>At Children’s Hospital of Philadelphia, I studied what clinical notes add to a facial image when ranking rare diagnoses. I built <a href="index.html#gestaltmml">GestaltMML</a> to combine both sources with demographic data. We then used its rankings to train <a href="index.html#mint-llm">a language model that needs only text</a> to rank diagnoses.</p>
-          <p>At <a href="mina.html">Mina Analytics</a>, I studied why certified offices often command higher rents. They also tend to be newer. I used broker descriptions and building records to estimate how much of the rent gap remained after accounting for age, location and amenities.</p>
-          <p>With Iris Horng, Sameer Deshpande and Dylan Small, I studied how the choice of a <a href="index.html#two-controls">control group</a> affects what we can infer about high school football and cognitive health decades later.</p>
-          <h2 id="interests">What drives me</h2>
-          <p>I want to use AI and quantitative modeling to help people make better decisions under uncertainty. That could mean helping a clinician decide which diagnoses to investigate next or a building owner assess whether certification is worth the cost.</p>
-          <p>I build tools that help people judge the evidence for themselves. On <a href="epigram.html">Epigram</a>, learners compare different solutions to the same problem. On <a href="index.html#fieldangle">Fieldangle</a>, creators check AI-generated drafts against their sources.</p>
-          <h2>Academic service</h2>
-          <p>I’ve reviewed for NeurIPS, ICML, ICLR, PNAS, the Journal of Biomedical Informatics and Artificial Intelligence in Medicine.</p>
+          <p id="interests" class="mission">My goal is to use AI and quantitative modeling to help people make better decisions.</p>
+          <p>I’m Jeremy Wu, a mathematician and applied researcher. I want my work to improve people’s lives. That could mean helping a clinician choose the next genetic test so a family gets answers sooner, or helping a property owner decide when to invest in a greener building.</p>
+          <section class="highlights" aria-labelledby="highlights-title">
+            <div class="highlights-heading">
+              <h2 id="highlights-title">Project highlights</h2>
+              <a href="index.html#work">View full portfolio →</a>
+            </div>
+            <section>
+              <h3>Large language models in medicine</h3>
+              <p>At Children’s Hospital of Philadelphia, we built <a href="index.html#phenogpt">PhenoGPT</a> to extract clinical findings from notes. For <a href="index.html#cot-rag">CoT-RAG</a>, I tested whether identifying those findings before searching medical references helped the model rank candidate genes. With <a href="index.html#raredai">RareDAI</a>, we studied how a model could recommend a genetic test and explain its choice.</p>
+            </section>
+            <section>
+              <h3>How language models learn</h3>
+              <p>I built <a href="index.html#gestaltmml">GestaltMML</a> to rank rare diagnoses from facial images and clinical notes. We used its rankings to train <a href="index.html#mint-llm">MINT-LLM</a> to do the same from text alone. In a separate study of the <a href="index.html#reversal-curse">reversal curse</a>, we asked whether a model that learns a name and a description can recall the name when given only the description.</p>
+            </section>
+            <section>
+              <h3>Econometrics at Mina Analytics</h3>
+              <p>How much more do tenants pay for a certified green building? I used GPT-4o to extract amenities from broker listings. We then <a href="index.html#green-alpha">estimated the rent premium</a> for each property, accounting for its age, location and amenities.</p>
+            </section>
+            <section>
+              <h3>Causal inference</h3>
+              <p>Who makes a fair comparison for former high school football players? We compared their <a href="index.html#two-controls">cognitive test scores decades later</a> with those of non-contact athletes and non-athletes. We then checked how much hidden bias it would take to change our conclusions.</p>
+            </section>
+            <section>
+              <h3>PhD thesis in probability</h3>
+              <p>In my <a href="https://arxiv.org/abs/2612.21438">dissertation</a> at Penn, I studied how a random loop divides a Liouville quantum gravity surface. I showed how to <a href="index.html#random-geometry">reconstruct the loop</a> by matching the boundary of the inner disk to an arc of equal quantum length on the exterior surface.</p>
+            </section>
+          </section>
         </article>
-        <aside class="focus-panel">
+        <aside class="focus-panel" aria-labelledby="focus-title">
           <h2 id="focus-title">Background</h2>
           <p>PhD in Mathematics<br>University of Pennsylvania</p>
           <p>MA in Statistics<br>The Wharton School</p>
           <p>BSc in Honours Mathematics<br>McGill University</p>
           <div class="links"><a href="resume.html">Résumé →</a><a href="publications.html">Publications →</a></div>
           <a href="mailto:jeremywu12345@gmail.com">jeremywu12345@gmail.com</a>
+          <h2>Side projects</h2>
+          <p>I build <a href="index.html#interview-prep">Epigram</a> for people practicing quantitative reasoning and <a href="index.html#fieldangle">Fieldangle</a> for creators who want to check AI drafts against their sources.</p>
+          <h2>Academic service</h2>
+          <p>I’ve reviewed for NeurIPS, ICML, ICLR, PNAS, the Journal of Biomedical Informatics and Artificial Intelligence in Medicine.</p>
         </aside>
       </div>
     </main>

@@ -9,7 +9,7 @@
     <link href="favicon.svg" rel="icon">
     <link href="styles.css?v=20261215-7" rel="stylesheet">
     <script src="project-demos.js?v=20261215-7" defer></script>
-    <link rel="stylesheet" href="exhibits.css?v=2">
+    <link rel="stylesheet" href="exhibits.css?v=3">
     <script src="quantum-map.js" defer></script>
     <script src="surface.js" defer></script>
     <script src="exhibits.js?v=2" defer></script>
@@ -85,7 +85,7 @@
                 <text x="82" y="55">Image</text><text x="82" y="120">Notes</text><text x="82" y="177">Age, sex</text><text x="235" y="176">Encoder</text><text x="379" y="177">Ranking</text>
               </svg></figure>
             <div class="project-text">
-              <p>I built a transformer that combines facial images, clinical notes and demographics to rank 528 rare disorders. For disorders with more than six patients in the database, it ranked the correct diagnosis first in <strong>50.14%</strong> of cases, up from 43.02% for an image-only ensemble.</p>
+              <p>I built GestaltMML around a single transformer that reads image patches, clinical findings and demographic data together. It ranks 528 rare disorders. For disorders with more than six patients in the database, top-1 accuracy reached <strong>50.14%</strong>, versus 43.02% for an image-only ensemble.</p>
               <div class="links"><a href="https://arxiv.org/abs/2312.15320">Paper ↗</a><a href="https://github.com/WGLab/GestaltMML">GitHub ↗</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule_Videos.html#p-B2212">BIBM program ↗</a></div>
               <details><summary>Compare patient groups</summary><fieldset class="compare"><legend>Top-1 accuracy by patients per disorder</legend><input class="opt opt0" id="split0" name="split" type="radio" checked><label for="split0">More than 6</label><input class="opt opt1" id="split1" name="split" type="radio"><label for="split1">6 or fewer</label><div class="panel panel0"><div class="barline"><span>GestaltMML</span><b>50.14%</b><div class="track"><div style="width:50.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>43.02%</b><div class="track"><div style="width:43.02%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>GestaltMML</span><b>24.14%</b><div class="track"><div style="width:24.14%"></div></div></div><div class="barline"><span>Image-only ensemble</span><b>19.77%</b><div class="track"><div style="width:19.77%"></div></div></div></div></fieldset><p>These groups reflect how many patients in the GestaltMatcher Database have each disorder. All 528 disorders are rare. <a href="https://arxiv.org/html/2312.15320v3">Wu et al., Tables I and III ↗</a></p></details><details><summary>Model architecture</summary><figure class="paper-plate"><a href="assets/gestalt-architecture.webp" aria-label="Enlarge the figure"><img src="assets/gestalt-architecture.webp" width="1600" height="710" loading="lazy" alt="Image patches and clinical text enter a shared transformer encoder. A classification head ranks candidate syndromes."/></a><figcaption>Image patches and clinical words enter the same encoder, so the model can learn relationships between them. <a href="https://arxiv.org/html/2312.15320v3#S3.F1">Wu et al., Fig. 1C</a> · Photo inputs omitted.</figcaption></figure></details>
             </div>
@@ -103,7 +103,7 @@
               <g text-anchor="middle"><text x="70" y="44">Image + text</text><text x="235" y="44">Preferences</text><text x="404" y="44">Text only</text><text x="70" y="188">GestaltMML</text><text x="235" y="188">ORPO</text><text x="404" y="188">Llama 3B</text></g>
               </svg></figure>
             <div class="project-text">
-              <p>Could a text-only model learn from images? We used GestaltMML’s rankings to train Llama 3.2-3B-Instruct with odds ratio preference optimization (ORPO). On 386 cases, mean top-10 accuracy reached <strong>52.99%</strong>, versus 37.53% with supervised fine-tuning.</p>
+              <p>We turned GestaltMML’s rankings into pairs of preferred and rejected answers. Using odds ratio preference optimization (ORPO), we trained Llama 3.2-3B-Instruct to rank diagnoses from text alone. On 386 cases, mean top-10 accuracy reached <strong>52.99%</strong>, versus 37.53% with supervised fine-tuning.</p>
               <div class="links"><a href="https://doi.org/10.1016/j.patter.2026.101544">Paper ↗</a><a href="https://github.com/WGLab/MINT-LLM">GitHub ↗</a><a href="assets/mint-training.gif" data-tour="How MINT transfers a teacher’s rankings">Training animation</a></div>
               <details><summary>Compare training methods</summary><fieldset class="compare"><legend>Top-10 diagnostic accuracy · 386 cases</legend><input type="radio" class="opt opt0" name="mint-metric" id="mint-metric0" checked><label for="mint-metric0">MINT vs. supervised tuning</label><input type="radio" class="opt opt1" name="mint-metric" id="mint-metric1"><label for="mint-metric1">MINT vs. base</label><div class="panel panel0"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Supervised</span><b>37.53%</b><div class="track"><div style="width:37.53%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>MINT</span><b>52.99%</b><div class="track"><div style="width:52.99%"></div></div></div><div class="barline"><span>Base model</span><b>5.19%</b><div class="track"><div style="width:5.19%"></div></div></div></div></fieldset></details><details><summary>Teacher and student models</summary><figure class="paper-plate"><a href="assets/mint-framework.webp" aria-label="Enlarge the figure"><img src="assets/mint-teacher.webp" width="1350" height="472" loading="lazy" alt="The teacher encodes text and images, ranks predictions, and turns high- and low-ranked candidates into paired responses."/></a><figcaption>GestaltMML ranks diagnoses from images and notes. We put the confirmed diagnosis first in the preferred list and pair it with a list of low-ranked alternatives. The student sees only text at inference. <a href="assets/mint-framework.webp">See all four training pipelines</a> · <a href="https://doi.org/10.1016/j.patter.2026.101544">Wang et al., Fig. 1</a>.</figcaption></figure></details><details class="loss-note"><summary>Explore the training loss</summary>
                 <p class="equation" aria-label="ORPO loss equals the expected supervised loss plus lambda times the odds ratio loss">ℒ<sub>ORPO</sub> = 𝔼[ℒ<sub>SFT</sub> + λ ℒ<sub>OR</sub>]</p>
@@ -114,9 +114,9 @@
           </article>
           <article class="study" id="cot-rag" data-area="ai">
             <div class="project-copy"><p class="eyebrow">Retrieval &amp; reasoning &nbsp; / &nbsp; CHOP</p><h3>CoT-RAG</h3></div>
-            <fieldset class="compare"><legend>Cases with the correct gene in the top 10</legend><input type="radio" class="opt opt0" name="order" id="order0" checked><label for="order0">702 CHOP notes</label><input type="radio" class="opt opt1" name="order" id="order1"><label for="order1">845 structured cases</label><div class="panel panel0"><div class="barline"><span>Reason, then retrieve</span><b>18.67%</b><div class="track"><div style="width:18.67%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>14.67%</b><div class="track"><div style="width:14.67%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>Reason, then retrieve</span><b>41.54%</b><div class="track"><div style="width:41.54%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>42.13%</b><div class="track"><div style="width:42.13%"></div></div></div></div></fieldset>
+            <fieldset class="compare"><legend>Cases with the correct gene in the top 10</legend><input type="radio" class="opt opt0" name="order" id="order0" checked><label for="order0">702 CHOP notes</label><input type="radio" class="opt opt1" name="order" id="order1"><label for="order1">845 structured cases</label><div class="panel panel0"><div class="barline"><span>Reason, then retrieve</span><b>18.67%</b><div class="track"><div style="width:18.67%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>14.67%</b><div class="track"><div style="width:14.67%"></div></div></div><div class="barline baseline"><span>Reasoning alone</span><b>12.05%</b><div class="track"><div style="width:12.05%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>Reason, then retrieve</span><b>41.54%</b><div class="track"><div style="width:41.54%"></div></div></div><div class="barline"><span>Retrieve, then reason</span><b>42.13%</b><div class="track"><div style="width:42.13%"></div></div></div><div class="barline baseline"><span>Reasoning alone</span><b>41.18%</b><div class="track"><div style="width:41.18%"></div></div></div></div></fieldset>
             <div class="project-text">
-              <p>I built retrieval pipelines with PubMedBERT, FAISS and ColBERTv2. With DeepSeek-R1-Distill-Llama-70B, reasoning before retrieval worked better on CHOP notes. Searching first had a slight edge on notes generated from structured records.</p>
+              <p>I built two ways to search medical references. One used the full clinical note. The other used the model’s initial assessment. With DeepSeek-R1-Distill-Llama-70B, adding search after reasoning improved top-10 gene accuracy by <strong>6.62 percentage points</strong> on CHOP notes and <strong>0.36 points</strong> on notes generated from structured records.</p>
               <div class="links"><a href="https://doi.org/10.1002/mdb2.70033">Paper ↗</a><a href="https://github.com/WGLab/CoT-RAG-LLM-Gene-Prioritization-Disease-Diagnosis">GitHub ↗</a></div>
               <details class="study-details cot-exhibit">
                 <summary>Compare all five strategies</summary>
@@ -131,9 +131,13 @@
                     <tr><th scope="row">Retrieve, then reason</th><td>14.67%</td><td><strong>42.13%</strong></td></tr>
                   </tbody>
                 </table>
-                <p>Each column compares methods on the same cases. The cohorts differ, so the gap between columns cannot be attributed to note format alone. <a href="https://arxiv.org/pdf/2503.12286#page=40">Wang et al., Table S2 ↗</a></p>
+                <p>Each column compares methods on the same cases. The cohorts differ, so the gap between columns cannot be attributed to note format alone. <a href="https://arxiv.org/pdf/2503.12286v2#page=40">Wang et al., Table S2 ↗</a></p>
               </details>
-              <details><summary>Retrieval workflows</summary><figure class="paper-plate">
+              <details id="retrieval-design">
+                <summary>How I built the search</summary>
+                <p>I used PubMedBERT to encode entries from the Human Phenotype Ontology and OMIM, a catalog of genetic disorders. FAISS retrieved three matches. ColBERTv2 reranked them so the model saw just the closest match.</p>
+                <p>We used the same index and five-question prompt in both pipelines. By running the prompt before or after search, we could test whether identifying clinical findings first helped the model rank the right gene higher.</p>
+                <figure class="paper-plate">
                   <a href="assets/cot-rag-workflows.webp" aria-label="Enlarge the four workflow diagrams from Figure 1"><img loading="lazy" width="2000" height="1143" src="assets/cot-rag-workflows.webp" alt="Four workflows compare reasoning alone, retrieval alone, and two ways to combine them. Retrieval can use the raw note or the clinical features identified by the model."/></a>
                   <figcaption>Four ways to combine retrieval and reasoning. <a href="assets/cot-rag-workflows.webp">Enlarge Figure 1</a> · <a href="https://arxiv.org/pdf/2503.12286v2#page=26">Wang et al.</a></figcaption>
                 </figure></details>
@@ -148,9 +152,9 @@
               <div><span>Hypertelorism</span><a href="https://monarchinitiative.org/HP:0000316">HP:0000316</a></div>
             </figure>
             <div class="project-text">
-              <p>PhenoBCBERT labels phrases in a note. PhenoGPT generates a list of findings. We compared how well each matched Human Phenotype Ontology terms. On the BiolarkGSC+ validation set, PhenoGPT with GPT-J scored <strong>0.832 F1</strong> versus 0.779 for PhenoBCBERT.</p>
+              <p>We trained PhenoBCBERT to mark clinical findings in a note and PhenoGPT to generate each finding with its Human Phenotype Ontology identifier. On the BiolarkGSC+ validation set, PhenoGPT with GPT-J scored <strong>0.832 F1</strong> versus 0.779 for PhenoBCBERT.</p>
               <div class="links"><a href="https://doi.org/10.1016/j.patter.2023.100887">Paper ↗</a><a href="https://github.com/WGLab/PhenoGPT">GitHub ↗</a></div>
-              <details><summary>Training diagram</summary><figure class="paper-plate"><a href="assets/phenogpt-training.webp" aria-label="Enlarge the figure"><img src="assets/phenogpt-training.webp" width="1500" height="488" loading="lazy" alt="Published diagram showing GPT pretraining followed by supervised fine-tuning to generate phenotype mentions and ontology identifiers."/></a><figcaption>How GPT learns to turn a sentence into a phenotype mention and its identifier. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10801236/#fig2">Yang et al., Fig. 2C</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure></details>
+              <details><summary>How we trained the models</summary><p>For PhenoBCBERT, we added a token classifier to Bio+ClinicalBERT and mapped the phrases it found to standard terms. For PhenoGPT, we kept GPT-J’s original weights fixed and trained low-rank adapters (LoRA) on public examples pairing clinical text with findings and their identifiers.</p><figure class="paper-plate"><a href="assets/phenogpt-training.webp" aria-label="Enlarge the figure"><img src="assets/phenogpt-training.webp" width="1500" height="488" loading="lazy" alt="Published diagram showing GPT pretraining followed by supervised fine-tuning to generate phenotype mentions and ontology identifiers."/></a><figcaption>How GPT learns to turn a sentence into a phenotype mention and its identifier. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10801236/#fig2">Yang et al., Fig. 2C</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure></details>
             </div>
           </article>
         </div>
@@ -247,8 +251,8 @@
             <div class="spread-intro">
               <p class="eyebrow">Econometrics &nbsp; / &nbsp; Mina Analytics</p>
               <h3>Pricing green certification</h3>
-              <p>How much of the rent gap between certified and uncertified offices reflects the buildings themselves? At Mina Analytics, I extracted amenities from broker listings and fit hedonic regressions to more than 36,000 building-years of lease data.</p>
-              <p>Charles W. Calomiris and I let the certification premium vary with the property and its location. In our November 2025 paper, the estimated LEED premium averaged <strong>8.3% in California</strong> and <strong>3.9% in Florida</strong> after limiting each estimate to 0–12%.</p>
+              <p>Newer offices often rent for more and are more likely to be certified. At Mina Analytics, I wanted to know how much of the rent gap remained after accounting for a building’s age, location and amenities.</p>
+              <p>Charles W. Calomiris and I fit hedonic rent models to more than 36,000 building-years of lease data. In our November 2025 paper, the estimated LEED premium averaged <strong>8.3% in California</strong> and <strong>3.9% in Florida</strong> after limiting each estimate to 0–12%.</p>
               <div class="links"><a href="mina.html">Case study →</a><a href="publications.html#green-alpha">Paper details →</a></div>
               <div class="public-reports">
                 <h4>Public reports</h4>
@@ -256,6 +260,11 @@
                 <a href="assets/mina/garage-parking-fl-ca.pdf">Garage parking and office rents<span>PDF ↗</span></a>
                 <a href="assets/mina/mina-primer-july-2025.pdf">Real Estate Model primer<span>PDF ↗</span></a>
               </div>
+              <details id="pricing-design">
+                <summary>How I turned listings into model inputs</summary>
+                <p>I used GPT-4o to flag amenities such as rooftop decks and checked its answers against hand-coded examples. For a less clear-cut feature like accessibility, I used topic modeling to measure how much of the listing discussed it.</p>
+                <p>We let the certification premium vary with building and neighborhood features. To see which interactions held up across samples, we repeated forward selection 100 times, each time on a random 80% of the data. We kept terms selected in more than half the runs.</p>
+              </details>
               <details><summary>Compare pricing models</summary><fieldset class="compare"><legend>Estimated LEED premium, by specification</legend><input class="opt opt0" id="premium0" name="premium" type="radio" checked><label for="premium0">With interactions</label><input class="opt opt1" id="premium1" name="premium" type="radio"><label for="premium1">Single coefficient</label><div class="panel panel0"><div class="barline"><span>California</span><b>8.3%</b><div class="track"><div style="width:69.17%"></div></div></div><div class="barline"><span>Florida</span><b>3.9%</b><div class="track"><div style="width:32.50%"></div></div></div></div><div class="panel panel1"><div class="barline"><span>California</span><b>6.1%</b><div class="track"><div style="width:50.83%"></div></div></div><div class="barline"><span>Florida</span><b>5.9%</b><div class="track"><div style="width:49.17%"></div></div></div></div></fieldset><p>The estimates differ in two ways. The first model allows the premium to vary by property and limits each estimate to 0–12% before averaging. The second fits one coefficient per state. <a href="mina.html#model">Calomiris and Wu, Table 4 →</a></p></details>
             </div>
             <figure class="atlas">
@@ -344,7 +353,7 @@
               <p class="eyebrow">Applied AI for creators</p>
               <h3>Fieldangle</h3><img class="fa-wordmark" src="assets/fieldangle/wordmark.svg" alt="" loading="lazy">
             </div>
-            <div class="project-text"><p>I built Fieldangle so creators can compare several openings for the same campaign. The walkthrough follows a hiking guide from the original web page through drafting, editing and review.</p>
+            <div class="project-text"><p>I built Fieldangle so creators can compare AI-generated openings against the same brief. The walkthrough follows a hiking guide from the original web page through drafting, editing and review.</p>
             <figure class="fa-demo">
               <a class="fa-frame" href="assets/fieldangle/fa-source.png" data-tour="Fieldangle · Source" aria-label="Enlarge Fieldangle screenshot">
                 <img src="assets/fieldangle/fa-source.png" loading="lazy" width="715" height="409" alt="Fieldangle shows the Ridge Journal sample website and original text.">
@@ -361,6 +370,18 @@
             </figure>
             <p class="field-foot">The video editor detects changes in frames and audio levels to suggest clips. Creators can check each caption against the original recording at the corresponding timestamp.</p>
             <div class="links"><a href="https://fieldangle.app/">Visit Fieldangle ↗</a><a href="https://fieldangle.app/#workflow">Try the demo ↗</a></div>
+            <details id="source-check">
+              <summary>How I check a draft against its source</summary>
+              <p>I wrote a rule that converts durations to the same unit before comparing a draft with the source. If they disagree, the editor shows both sentences so the creator can decide what to change.</p>
+              <fieldset class="compare source-example">
+                <legend>Hiking guide example</legend>
+                <p>Source &nbsp; “The hike takes 60 minutes.”</p>
+                <input type="radio" name="draft" id="draft0" class="opt opt0" checked><label for="draft0">One hour</label>
+                <input type="radio" name="draft" id="draft1" class="opt opt1"><label for="draft1">90 minutes</label>
+                <div class="panel panel0"><p>Draft &nbsp; “The hike takes one hour.”</p><p><strong>Matches.</strong> Both durations are 60 minutes.</p></div>
+                <div class="panel panel1"><p>Draft &nbsp; “The hike takes 90 minutes.”</p><p><strong>Flagged for review.</strong> The draft adds 30 minutes to the hike.</p></div>
+              </fieldset>
+            </details>
             <details><summary>How a clip is selected</summary><p>For example, a pause followed by a change in the frame can mark a new segment. The editor proposes time ranges, and the creator can move either boundary while checking the original recording.</p></details></div>
           </article>
           <article class="project" id="interview-prep" data-area="products">
@@ -368,8 +389,13 @@
               <p class="eyebrow">Quantitative education</p>
               <h3>Epigram</h3>
             </div>
-            <div class="project-text"><p>I build a practice platform for quantitative interviews. I label problems by topic and difficulty and check alternative solutions by hand. The same problems let me test whether a model can find more than one valid argument.</p>
+            <div class="project-text"><p>I built Epigram so learners can compare different ways to solve the same quantitative interview problem. I label problems by topic and difficulty and check the solutions by hand.</p>
             <div class="links"><a href="epigram.html">Try a problem →</a><a href="https://epi-gram.app/">Product ↗</a><a href="https://github.com/chkim15/epigram">GitHub ↗</a></div>
+            <details id="problem-design">
+              <summary>How I organize alternative solutions</summary>
+              <p>I store each solution in PostgreSQL as a separate record linked to a problem or one of its parts. The Next.js interface can show a hint before revealing a solution, so learners can try the problem on their own.</p>
+              <p>In <a href="epigram.html">the painted cube problem</a>, counting painted faces and applying Bayes’ rule both give 4/9. The two arguments show why seeing a red face changes the odds of having picked a corner.</p>
+            </details>
             <div class="demo-wrap"><figure class="epigram-demos">
               <video controls playsinline muted loop preload="none" width="1280" height="800" poster="assets/epigram/problems.webp" src="assets/epigram/problems.mp4" aria-label="Epigram problem library walkthrough"></video>
               <figcaption>

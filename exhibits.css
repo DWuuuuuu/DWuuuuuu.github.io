@@ -30,9 +30,16 @@
 .study .project-text { margin-top:1rem }
 .study .project-text p strong,.spread-intro strong { color:var(--ink);font-weight:660 }
 .study .project-text > details + details { margin-top:.45rem }
-#cot-rag .compare { background:#e8eff3; color:#173a4d; padding-block:1.45rem; --muted:#3c5868; --link:#176177; --accent:#b95b2f; --rule:#789198; --track:#29495819 }
+#cot-rag .compare { background:#e8eff3; color:#173a4d; padding-block:1rem; --muted:#3c5868; --link:#176177; --accent:#b95b2f; --rule:#789198; --track:#29495819 }
 #cot-rag .compare legend { color:inherit }
-#cot-rag .barline { color:inherit; margin-top:1rem }
+#cot-rag .baseline .track div { background:var(--muted) }
+#green-alpha details + details, #fieldangle details + details { margin-top:.45rem }
+.source-example { min-height:0; background:var(--ochre); line-height:1.5 }
+.source-example > p { clear:both }
+.source-example .panel p { margin:.35rem 0 0 }
+.source-example .panel0 strong { color:var(--link) }
+.source-example .panel1 strong { color:var(--accent) }
+#cot-rag .barline { color:inherit; margin-top:.60rem; gap:.18rem }
 #cot-rag .barline b { color:#163d4b }
 .pheno-sample { background:#f2eae7; color:#603731; padding:1.45rem 1.65rem; display:flex; align-items:stretch; justify-content:center; flex-direction:column }
 .pheno-sample figcaption { font:640 .77rem Hanken,sans-serif; text-transform:uppercase; color:inherit; margin:0; letter-spacing:.075em }

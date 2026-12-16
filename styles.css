@@ -179,6 +179,23 @@ legend { font-size:.91rem; font-weight:650; margin-bottom:.75rem }
 .reading p + p { margin-top:1.15rem }
 .reading h2 { margin-block:2rem .9rem; font-size:2rem }
 .focus-panel h2 { font-size:1.65rem; margin-bottom:.8rem }
+.page-about .focus-panel { position:static }
+.page-about .mission { max-width:38ch; font:clamp(1.65rem,2.62vw,2.27rem)/1.22 var(--serif); letter-spacing:-.032em; color:var(--link); text-wrap:balance }
+.page-about .focus-panel h2:not(:first-child) { border-top:1px solid var(--rule); padding-top:1.45rem; margin-top:1.6rem }
+.highlights { margin-top:2.25rem }
+.highlights-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:.55rem 1rem; justify-content:space-between; padding-bottom:1rem }
+.highlights-heading h2 { margin:0 }
+.highlights-heading a { font:620 .98rem/1.45 Hanken,sans-serif }
+.highlights > section { border-top:1px solid var(--rule); padding-block:1.28rem 1.48rem }
+.highlights h3 { font:640 1.17rem/1.35 Hanken,sans-serif; letter-spacing:-.02em; margin-bottom:.38rem }
+.highlights p { font-size:1.09rem; line-height:1.6 }
+.page-about p a { text-decoration-color:color-mix(in srgb,currentColor 48%,transparent) }
+.page-about p a:hover { text-decoration-color:currentColor }
+@media print {
+  .page-about .mission { max-width:none; font-size:19pt }
+  .highlights { margin-top:1.2rem }
+  .highlights > section { break-inside:avoid; padding-block:.75rem }
+}
 .focus-panel p { font-size:1rem }
 .focus-panel > a { display:block; margin-top:1rem; font-size:.97rem; overflow-wrap:anywhere }
 .resume section,.mina-section,.mina-maps { padding-block:2.25rem; border-top:1px solid var(--rule) }
